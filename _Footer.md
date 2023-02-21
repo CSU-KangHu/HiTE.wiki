@@ -1,1 +1,1 @@
-Central South University (CSU).
+Central South University.
