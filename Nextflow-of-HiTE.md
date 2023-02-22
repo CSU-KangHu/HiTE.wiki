@@ -19,5 +19,5 @@ conda activate HiTE
 ```text
 conda activate HiTE
 
-conda install -c conda-forge -c bioconda nextflow
+conda install -c conda-forge -c bioconda nextflow==22.10.6
 ```
