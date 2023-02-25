@@ -22,6 +22,6 @@ singularity run -B /home/hukang:/home/hukang,/homeb/hukang:/homeb/hukang --pwd /
 docker命令：
 
 `
-docker run -v /home/hukang:/home/hukang -v /homeb/hukang:/homeb/hukang kanghucsu/hite:2.0.3 python main.py --genome /home/hukang/EDTA/krf_test/cb/GCF_000004555.2_CB4_genomic.fna --thread 20 --outdir /homeb/hukang/KmerRepFinder_test/library/test/cb3
+docker run -v /home/hukang:/home/hukang -v /homeb/hukang:/homeb/hukang kanghu/hite:2.0.3 python main.py --genome /home/hukang/EDTA/krf_test/cb/GCF_000004555.2_CB4_genomic.fna --thread 20 --outdir /homeb/hukang/KmerRepFinder_test/library/test/cb3
 `
 
