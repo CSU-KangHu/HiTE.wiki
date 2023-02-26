@@ -14,7 +14,7 @@ conda env create --name HiTE -f environment.yml
 conda activate HiTE
 ```
 
-* 已经通过conda 安装HiTE
+* 安装Nextflow
 #### Install nextflow
 ```text
 conda activate HiTE
