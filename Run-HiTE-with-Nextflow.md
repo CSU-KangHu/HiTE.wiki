@@ -29,10 +29,10 @@ nextflow run ${pathTo/HiTE} -profile singularity \
 --thread ${thread} \
 --outdir ${output_dir}
 
-# e.g., nextflow run /public/home/hpc194701009/HiTE 
-#       -profile singularity
-#       --genome /public/home/hpc194701009/HiTE/demo/genome.fa 
-#       --thread 40 
+# e.g., nextflow run /public/home/hpc194701009/HiTE \
+#       -profile singularity \
+#       --genome /public/home/hpc194701009/HiTE/demo/genome.fa \
+#       --thread 40 \
 #       --outdir /public/home/hpc194701009/HiTE/demo/test
 ```
 ### Option 2: Run HiTE nextflow with Docker
@@ -45,9 +45,9 @@ nextflow run ${pathTo/HiTE} -profile docker \
 --thread ${thread} \
 --outdir ${output_dir}
 
-# e.g., nextflow run /public/home/hpc194701009/HiTE -profile docker 
-#       --genome /public/home/hpc194701009/HiTE/demo/genome.fa 
-#       --thread 40 
+# e.g., nextflow run /public/home/hpc194701009/HiTE -profile docker \
+#       --genome /public/home/hpc194701009/HiTE/demo/genome.fa \
+#       --thread 40 \
 #       --outdir /public/home/hpc194701009/HiTE/demo/test
 ```
 ### Option 3: Run HiTE nextflow with Conda
@@ -62,9 +62,9 @@ nextflow run ${pathTo/HiTE} -profile conda \
 --thread ${thread} \
 --outdir ${output_dir}
 
-# e.g., nextflow run /public/home/hpc194701009/HiTE -profile conda 
-#       --conda_name /public/home/hpc194701009/anaconda3/envs/HiTE
-#       --genome /public/home/hpc194701009/HiTE/demo/genome.fa 
+# e.g., nextflow run /public/home/hpc194701009/HiTE -profile conda \
+#       --conda_name /public/home/hpc194701009/anaconda3/envs/HiTE \
+#       --genome /public/home/hpc194701009/HiTE/demo/genome.fa \
 #       --thread 40 
 #       --outdir /public/home/hpc194701009/HiTE/demo/test
 ```
@@ -87,8 +87,8 @@ nextflow run ${pathTo/HiTE} -profile conda \
 # run HiTE nextflow
 5. nextflow run ${pathTo/HiTE} --genome ${genome} --thread ${thread} --outdir ${output_dir}
 
-# e.g., nextflow run /public/home/hpc194701009/HiTE 
-#       --genome /public/home/hpc194701009/HiTE/demo/genome.fa 
-#       --thread 40
+# e.g., nextflow run /public/home/hpc194701009/HiTE \
+#       --genome /public/home/hpc194701009/HiTE/demo/genome.fa \
+#       --thread 40 \
 #       --outdir /public/home/hpc194701009/HiTE/demo/test
 ```
