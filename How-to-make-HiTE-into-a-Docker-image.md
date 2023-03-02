@@ -1,3 +1,4 @@
+# make docker image
 1. Register an account on docker hub.
 2. Create a new repository on docker hub, such as kanghu/hite.
 3. Run `docker login` on the linux terminal to log in.
@@ -13,6 +14,7 @@ docker build -t kanghu/hite:2.0.3 .
 docker push kanghu/hite:2.0.3
 ```
 
+# Run docker
 run HiTE with singularity:
 
 `
@@ -25,3 +27,5 @@ run HiTE with docker:
 docker run -v /home/hukang:/home/hukang -v /homeb/hukang:/homeb/hukang kanghu/hite:2.0.3 python main.py --genome /home/hukang/EDTA/krf_test/cb/GCF_000004555.2_CB4_genomic.fna --thread 20 --outdir /homeb/hukang/KmerRepFinder_test/library/test/cb3
 `
 
+# docker common commands
+1. docker run [-v /home/hukang:/home/hukang] -it ${IMAGE ID} /bin/bash
