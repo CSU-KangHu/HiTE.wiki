@@ -16,15 +16,15 @@ nextflow run ${pathTo/HiTE} -profile singularity \
 ## Pipeline of HiTE nextflow
 ![image](https://user-images.githubusercontent.com/22925278/222871250-44166dda-6982-480f-ac05-adf2f6133795.png)
 
-1. **EnvCheck**: Check the software dependencies required.
-2. **LTR**: Detect LTR transposons based on the input genome.
-3. **splitGenome**: Divide the genome into chunks; each chunk has no data dependence and can be distributed to multiple nodes for parallel computing.
-4. **coarseBoundary**: Perform pairwise alignment on the chunk genome and determine the coarse-grained boundaries of TEs.
-5. **TIR**: TIR transposons with fine-grained boundaries determined from the coarse-grained boundaries of TEs.
-6. **Helitron**: Helitron transposons with fine-grained boundaries determined from the coarse-grained boundaries of TEs.
-7. **OtherTE**: Non-LTR transposons were identified based on the coarse-grained boundaries of TEs using homology searches.
-8. **UnwrapNested**: Unwrap nested TEs.
-9. **BuildLib**: Build and classify TE instances Using cd-hit and RepeatClassifier.
+* EnvCheck: Checks the software dependencies required.
+* LTR: Detects LTR transposons based on the input genome.
+* splitGenome: Divides the genome into chunks; each chunk has no data dependence and can be distributed to multiple nodes for parallel computing.
+* coarseBoundary: Performs pairwise alignment on the chunk genome and determines the coarse-grained boundaries of transposable elements (TEs).
+* TIR: Identifies TIR transposons with fine-grained boundaries determined from the coarse-grained boundaries of TEs.
+* Helitron: Identifies Helitron transposons with fine-grained boundaries determined from the coarse-grained boundaries of TEs.
+* OtherTE: Identifies non-LTR transposons based on the coarse-grained boundaries of TEs using homology searches.
+* UnwrapNested: Unwraps nested TEs.
+* BuildLib: Builds and classifies TE instances using cd-hit and RepeatClassifier.
 
 ## Resource Utilization Test
 ![image](https://user-images.githubusercontent.com/22925278/222890349-6e21be9a-d4ae-4c3f-a279-e202ca456f03.png)
