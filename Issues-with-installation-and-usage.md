@@ -12,6 +12,6 @@ This error is caused by the incompatibility between the local perl of the system
 # Usage issues
 **1. RepeatClassifier problem**
 
-In the previous version of RepeatModeler2, such as 2.0.1, there was a small bug in RepeatClassifier that ignored the last sequence. This bug was resolved in version 2.0.3. However, after updating to version 2.0.3, I found that the programs that used to run smoothly were often stuck. After switching back to version 2.0.1, this problem will not occur.
+In the previous version of RepeatModeler2, such as 2.0.1, there was a minor bug in RepeatClassifier that caused it to ignore the last sequence. This bug was fixed in version 2.0.3. However, after upgrading to version 2.0.3, I found that the programs that used to run smoothly often got stuck. Switching back to version 2.0.1 resolved this issue.
 
-**Solution**: I decided to still use RepeatModeler2, version 2.0.1. Before calling RepeatClassifier, add a sequence to the library file to be classified to solve this problem.
+**Solution**: I have decided to continue using RepeatModeler2, version 2.0.1. Before running RepeatClassifier, I add an extra sequence to the library file being classified to address this problem.
