@@ -16,15 +16,15 @@ nextflow run ${pathTo/HiTE} -profile singularity \
 ## Pipeline of HiTE nextflow
 ![pipeline-dag-2023-03-04-20-21-32](https://user-images.githubusercontent.com/22925278/222903600-53a2d50d-4bfb-4791-bcc9-907dee3e8284.png)
 
-* EnvCheck: Checks the software dependencies required.
-* LTR: Detects LTR transposons based on the input genome.
-* splitGenome: Divides the genome into chunks; each chunk has no data dependence and can be distributed to multiple nodes for parallel computing.
-* coarseBoundary: Performs pairwise alignment on the chunk genome and determines the coarse-grained boundaries of transposable elements (TEs).
-* TIR: Identifies TIR transposons with fine-grained boundaries determined from the coarse-grained boundaries of TEs.
-* Helitron: Identifies Helitron transposons with fine-grained boundaries determined from the coarse-grained boundaries of TEs.
-* OtherTE: Identifies non-LTR transposons based on the coarse-grained boundaries of TEs using homology searches.
-* UnwrapNested: Unwraps nested TEs.
-* BuildLib: Builds and classifies TE instances using cd-hit and RepeatClassifier.
+* **EnvCheck**: Checks the software dependencies required.
+* **LTR**: Detects LTR transposons based on the input genome.
+* **splitGenome**: Divides the genome into chunks; each chunk has no data dependence and can be distributed to multiple nodes for parallel computing.
+* **coarseBoundary**: Performs pairwise alignment on the chunk genome and determines the coarse-grained boundaries of transposable elements (TEs).
+* **TIR**: Identifies TIR transposons with fine-grained boundaries determined from the coarse-grained boundaries of TEs.
+* **Helitron**: Identifies Helitron transposons with fine-grained boundaries determined from the coarse-grained boundaries of TEs.
+* **OtherTE**: Identifies non-LTR transposons based on the coarse-grained boundaries of TEs using homology searches.
+* **UnwrapNested**: Unwraps nested TEs.
+* **BuildLib**: Builds and classifies TE instances using cd-hit and RepeatClassifier.
 
 ## Resource Utilization Test
 ![image](https://user-images.githubusercontent.com/22925278/222890349-6e21be9a-d4ae-4c3f-a279-e202ca456f03.png)
