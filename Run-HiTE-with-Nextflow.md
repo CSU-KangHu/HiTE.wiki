@@ -28,7 +28,7 @@ nextflow run ${pathTo/HiTE} -profile singularity \
 --outdir ${output_dir}
 
 # Or
-# pull singularity image (once for all) before running the cmd. There will be a .sif file. 
+# pull singularity image (once for all) before running the cmd.
 singularity pull HiTE.sif docker://kanghu/hite:2.0.3
 
 # run HiTE
