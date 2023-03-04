@@ -33,25 +33,27 @@ nextflow run ${pathTo/HiTE} -profile singularity \
     <table style="margin-left: auto; margin-right: auto;">
         <tr>
             <td>
-                <img src="https://user-images.githubusercontent.com/22925278/222895602-cc73538a-9397-4c9c-b6e4-c5773384d82e.png" />
+                <img src="https://user-images.githubusercontent.com/22925278/222895602-cc73538a-9397-4c9c-b6e4-c5773384d82e.png">
             </td>
             <td>
-                <img src="https://user-images.githubusercontent.com/22925278/222895633-bef25a1b-7c77-4763-8f7a-866360addbc8.png" />
+                <img src="https://user-images.githubusercontent.com/22925278/222895633-bef25a1b-7c77-4763-8f7a-866360addbc8.png">
             </td>
         </tr>
         <tr>
             <td>
-                <img src="https://user-images.githubusercontent.com/22925278/222895673-c7b479d1-5a14-4acc-928d-299150040384.png" />
+                <img src="https://user-images.githubusercontent.com/22925278/222896909-3ee07560-3557-4e8a-818a-0c16c99c45fb.png">                
             </td>
             <td>
-                <img src="https://user-images.githubusercontent.com/22925278/222895732-18eda3f0-04c2-42d8-ab09-90aabee040aa.png" />
+                <img src="https://user-images.githubusercontent.com/22925278/222895673-c7b479d1-5a14-4acc-928d-299150040384.png">              
             </td>
         </tr>
         <tr>
             <td>
-                <img src="https://user-images.githubusercontent.com/22925278/222895756-ae9ea560-f6ca-4048-99df-1303e27a1491.png" />
+                <img src="https://user-images.githubusercontent.com/22925278/222895732-18eda3f0-04c2-42d8-ab09-90aabee040aa.png">
             </td>
-            
+            <td>
+                <img src="https://user-images.githubusercontent.com/22925278/222895756-ae9ea560-f6ca-4048-99df-1303e27a1491.png">
+            </td>
         </tr>
     </table>
 </html>
