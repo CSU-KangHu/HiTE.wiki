@@ -17,15 +17,24 @@ docker push kanghu/hite:2.0.3
 # Run docker
 run HiTE with singularity:
 
-`
-singularity run -B /home/hukang:/home/hukang,/homeb/hukang:/homeb/hukang --pwd /HiTE/ReferenceMode HiTE.sif python main.py --genome /home/hukang/EDTA/krf_test/cb/GCF_000004555.2_CB4_genomic.fna --thread 40 --outdir /homeb/hukang/KmerRepFinder_test/library/test/cb5
-`
+```sh
+singularity run -B ${host_path}:${container_path} \
+  --pwd /HiTE/ReferenceMode HiTE.sif \
+  python main.py \
+  --genome ${genome} \
+  --thread ${thread} \
+  --outdir ${outdir}
+```
 
 run HiTE with docker:
 
-`
-docker run -v /home/hukang:/home/hukang -v /homeb/hukang:/homeb/hukang kanghu/hite:2.0.3 python main.py --genome /home/hukang/EDTA/krf_test/cb/GCF_000004555.2_CB4_genomic.fna --thread 20 --outdir /homeb/hukang/KmerRepFinder_test/library/test/cb3
-`
+```sh
+docker run -v ${host_path}:${container_path} kanghu/hite:2.0.3 \
+  python main.py \
+  --genome ${genome} \
+  --thread ${thread} \
+  --outdir ${outdir}
+```
 
 # docker common commands
 1. docker run [-v /home/hukang:/home/hukang] -it ${IMAGE ID} /bin/bash
