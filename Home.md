@@ -1,4 +1,4 @@
-Welcome to the HiTE wiki! In this section, I mainly share about HiTE issues, Docker, NextFlow, and experiment reproduction, and I will keep updating this section.
+Welcome to the HiTE wiki! More tutorials will be updated continuously.
 
 [Issues with installation and usage](https://github.com/CSU-KangHu/HiTE/wiki/Issues-with-installation-and-usage)
 
