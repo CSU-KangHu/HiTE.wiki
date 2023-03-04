@@ -27,6 +27,16 @@ nextflow run ${pathTo/HiTE} -profile singularity \
 --genome ${genome} \
 --outdir ${output_dir}
 
+# Or
+# pull singularity image (once for all) before running the cmd. There will be a .sif file. 
+singularity pull HiTE.sif docker://kanghu/hite:2.0.3
+
+# run HiTE
+nextflow run ${pathTo/HiTE} -profile singularity \
+--singularity_name HiTE.sif \
+--genome ${genome} \
+--outdir ${output_dir}
+
 # e.g., nextflow run /public/home/hpc194701009/HiTE \
 #       -profile singularity \
 #       --genome /public/home/hpc194701009/HiTE/demo/genome.fa \
