@@ -14,7 +14,7 @@ nextflow run ${pathTo/HiTE} -profile singularity \
 
 # HiTE Nextflow Test Report
 ## Pipeline of HiTE nextflow
-![pipeline-dag-2023-03-04-20-21-32](https://user-images.githubusercontent.com/22925278/222903600-53a2d50d-4bfb-4791-bcc9-907dee3e8284.png)
+![image](https://user-images.githubusercontent.com/22925278/222938588-80cbc6e8-0715-44fe-8591-d97b0f6c53b3.png)
 
 * **EnvCheck**: Checks the software dependencies required.
 * **LTR**: Detects LTR transposons based on the input genome.
