@@ -27,32 +27,33 @@ nextflow run ${pathTo/HiTE} -profile singularity \
 * **BuildLib**: Builds and classifies TE instances using cd-hit and RepeatClassifier.
 
 ## Resource Utilization Test
-![image](https://user-images.githubusercontent.com/22925278/222890349-6e21be9a-d4ae-4c3f-a279-e202ca456f03.png)
+![1678069543235](https://user-images.githubusercontent.com/22925278/223005360-4cd4636a-6e20-4b77-81d5-79a26f7d5ce4.jpg)
+
 
 <html>
     <table style="margin-left: auto; margin-right: auto;">
         <tr>
             <td>
-                <img src="https://user-images.githubusercontent.com/22925278/222895602-cc73538a-9397-4c9c-b6e4-c5773384d82e.png">
+                <img src="https://user-images.githubusercontent.com/22925278/223005482-060c64ce-2bf6-4636-9c77-57003694bdb3.png">
             </td>
             <td>
-                <img src="https://user-images.githubusercontent.com/22925278/222895633-bef25a1b-7c77-4763-8f7a-866360addbc8.png">
-            </td>
-        </tr>
-        <tr>
-            <td>
-                <img src="https://user-images.githubusercontent.com/22925278/222896909-3ee07560-3557-4e8a-818a-0c16c99c45fb.png">                
-            </td>
-            <td>
-                <img src="https://user-images.githubusercontent.com/22925278/222895673-c7b479d1-5a14-4acc-928d-299150040384.png">              
+                <img src="https://user-images.githubusercontent.com/22925278/223005532-f7271ecb-55b3-4e3f-8355-6d9754ebc1c6.png">
             </td>
         </tr>
         <tr>
             <td>
-                <img src="https://user-images.githubusercontent.com/22925278/222895732-18eda3f0-04c2-42d8-ab09-90aabee040aa.png">
+                <img src="https://user-images.githubusercontent.com/22925278/223005668-61ff47f8-20d5-46b9-9089-67fe68d062ae.png">    
             </td>
             <td>
-                <img src="https://user-images.githubusercontent.com/22925278/222895756-ae9ea560-f6ca-4048-99df-1303e27a1491.png">
+                <img src="https://user-images.githubusercontent.com/22925278/223005737-b42f6c29-cf73-4731-8baf-eda3cac8a8de.png">   
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <img src="https://user-images.githubusercontent.com/22925278/223005801-548544ca-c1a7-418c-aa73-8f440c4908e8.png">
+            </td>
+            <td>
+                <img src="https://user-images.githubusercontent.com/22925278/223005842-c5ee5f2e-9064-4565-85d4-dc98b7b220ee.png">
             </td>
         </tr>
     </table>
