@@ -1,11 +1,13 @@
 # Evaluation of HiTE Using BM_RM2 and BM_EDTA
-(manuscript Fig. 2; Supplementary Table 2).
+
+We have developed HiTE nextflow, which is very convenient for reproducing experimental results. If you do not know how to run HiTE nextflow, please refer to the [HiTE nextflow tutorial](https://github.com/CSU-KangHu/HiTE/wiki/Run-HiTE-with-Nextflow).
+
 ## BM_RM2 reproduction
 * Prerequisites:
   1. Download the [Reference Genome](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/001/433/935/GCF_001433935.1_IRGSP-1.0/GCF_001433935.1_IRGSP-1.0_genomic.fna.gz) of Rice.
   2. Unzip the genome file and run [nextflow of HiTE](https://github.com/CSU-KangHu/HiTE/wiki/Run-HiTE-with-Nextflow)
 ```sh
-# run HiTE nextflow
+# run HiTE nextflow [support singularity, docker, and conda]
 # HiTE nextflow automatically allocates computing task resources, using a maximum of 40 threads and 200GB of memory.
 nextflow run ${pathTo/HiTE} -profile singularity \
 --genome ${pathTo/genome}/GCF_001433935.1_IRGSP-1.0_genomic.fna \
@@ -35,7 +37,7 @@ nextflow run ${pathTo/HiTE} -profile singularity \
 
 ## BM_EDTA reproduction
 * Prerequisites:
-  1. Install [EDTA](https://github.com/oushujun/EDTA)
+  1. Install [EDTA with conda](https://github.com/oushujun/EDTA)
 ```sh
 nextflow run ${pathTo/HiTE} -profile singularity \
 --genome ${pathTo/genome}/GCF_001433935.1_IRGSP-1.0_genomic.fna \
@@ -53,7 +55,7 @@ nextflow run ${pathTo/HiTE} -profile singularity \
 #--BM_EDTA \
 #--EDTA_home /home/hukang/EDTA \
 #--species rice \
---skip_HiTE
+#--skip_HiTE
 
 ```
 
