@@ -1,7 +1,7 @@
 # Evaluation of HiTE Using BM_RM2 and BM_EDTA
 (manuscript Fig. 2; Supplementary Table 2).
-1. Download the [Reference Genome](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/001/433/935/GCF_001433935.1_IRGSP-1.0/GCF_001433935.1_IRGSP-1.0_genomic.fna.gz) of Rice.
-2. Unzip and run [HiTE](https://github.com/CSU-KangHu/HiTE#install_singularity) or [nextflow of HiTE](https://github.com/CSU-KangHu/HiTE/wiki/Run-HiTE-with-Nextflow)
+1. Download the [Reference Genome](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/001/433/935/GCF_001433935.1_IRGSP-1.0/GCF_001433935.1_IRGSP-1.0_genomic.fna.gz) of Rice, [curated libraries](https://github.com/CSU-KangHu/TE_annotation), BM_RM2测试脚本(https://github.com/jmf422/TE_annotation/blob/master/get_family_summary_paper.sh), and [EDTA](https://github.com/oushujun/EDTA).
+2. Unzip reference genome of rice and run [HiTE](https://github.com/CSU-KangHu/HiTE#install_singularity) or [nextflow of HiTE](https://github.com/CSU-KangHu/HiTE/wiki/Run-HiTE-with-Nextflow)
 ```sh
 #run HiTE nextflow
 nextflow run ${pathTo/HiTE} -profile singularity \
@@ -11,6 +11,30 @@ nextflow run ${pathTo/HiTE} -profile singularity \
 
 #HiTE nextflow automatically allocates computing task resources, using a maximum of 40 threads and 200GB of memory.
 ```
+3. 退出nextflow环境，激活HiTE环境
+```sh
+conda deactivate
+conda activate HiTE
+```
+4. 进行BM_RM2测试
+```sh
+cd ${output_dir} && RepeatMasker -lib ${pathTo/curatedLib}/oryrep.ref -nolow -pa 40 ${output_dir}/confident_TE.cons.fa
+mkdir rm2_test
+cd rm2_test && rm -rf * && sh ${pathTo/RM2_test_script}/get_family_summary_paper.sh ${output_dir}/confident_TE.cons.fa.out >> ${output_dir}/res.log
+
+# 检查res.log文件，你会发现如下输出：
+
+```
+5. 进行BM_EDTA测试
+```sh
+cd ${output_dir} && RepeatMasker -e ncbi -pa 40 -q -no_is -norna -nolow -div 40 -lib ${pathTo/curatedLib}/oryrep.ref -cutoff 225 ${EDTA_home}/krf_test/rice_v7/all.chrs.con && mv ${EDTA_home}/krf_test/rice_v7/all.chrs.con.out ${ref_dir}/rice_v7/repbase.out
+
+#cd ${out_dir}/rice_v7/HiTE && RepeatMasker -e ncbi -pa 40 -q -no_is -norna -nolow -div 40 -lib ${out_dir}/rice_v7/HiTE/confident_TE.cons.fa.classified -cutoff 225 ${EDTA_home}/krf_test/rice_v7/all.chrs.con && mv ${EDTA_home}/krf_test/rice_v7/all.chrs.con.out ${out_dir}/rice_v7/HiTE/HiTE.out
+#cd ${out_dir}/rice_v7/HiTE && perl ${EDTA_home}/lib-test.pl -genome ${EDTA_home}/krf_test/rice_v7/all.chrs.con -std ${ref_dir}/rice_v7/repbase.out -tst ${out_dir}/rice_v7/HiTE/HiTE.out -cat Total
+
+```
+
+
 
 # HiTE Nextflow Test Report
 ## Pipeline of HiTE nextflow
