@@ -1,16 +1,63 @@
 # Evaluation of HiTE Using BM_RM2 and BM_EDTA
 (manuscript Fig. 2; Supplementary Table 2).
-1. Download the [Reference Genome](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/001/433/935/GCF_001433935.1_IRGSP-1.0/GCF_001433935.1_IRGSP-1.0_genomic.fna.gz) of Rice, [curated libraries](https://github.com/CSU-KangHu/TE_annotation), BM_RM2测试脚本(https://github.com/jmf422/TE_annotation/blob/master/get_family_summary_paper.sh), and [EDTA](https://github.com/oushujun/EDTA).
-2. Unzip reference genome of rice and run [HiTE](https://github.com/CSU-KangHu/HiTE#install_singularity) or [nextflow of HiTE](https://github.com/CSU-KangHu/HiTE/wiki/Run-HiTE-with-Nextflow)
+## BM_RM2 reproduction
+* Prerequisites:
+  1. Download the [Reference Genome](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/001/433/935/GCF_001433935.1_IRGSP-1.0/GCF_001433935.1_IRGSP-1.0_genomic.fna.gz) of Rice.
+  2. Unzip the genome file and run [nextflow of HiTE](https://github.com/CSU-KangHu/HiTE/wiki/Run-HiTE-with-Nextflow)
 ```sh
-#run HiTE nextflow
+# run HiTE nextflow
+# HiTE nextflow automatically allocates computing task resources, using a maximum of 40 threads and 200GB of memory.
 nextflow run ${pathTo/HiTE} -profile singularity \
 --genome ${pathTo/genome}/GCF_001433935.1_IRGSP-1.0_genomic.fna \
 --outdir ${output_dir} \
---plant 1
+--plant 1 \
+--BM_RM2 \
+--species rice #[dmel, rice, cb, zebrafish]
 
-#HiTE nextflow automatically allocates computing task resources, using a maximum of 40 threads and 200GB of memory.
+# e.g., nextflow run HiTE -profile singularity \
+#--genome /home/hukang/EDTA/krf_test/rice/GCF_001433935.1_IRGSP-1.0_genomic.fna \
+#--outdir /homeb/hukang/KmerRepFinder_test/library/nextflow_test/rice/ \
+#--plant 1 \
+#--BM_RM2 \
+#--species rice
+
+# If you have already run HiTE and generated confident_TE.cons.fa in the --outdir directory, you can choose to skip the HiTE step.
+nextflow run ${pathTo/HiTE} -profile singularity \
+--genome ${pathTo/genome}/GCF_001433935.1_IRGSP-1.0_genomic.fna \
+--outdir ${output_dir} \
+--plant 1 \
+--BM_RM2 \
+--species rice \
+--skip_HiTE
+
+# 检查res.log文件，你会发现如下输出：
 ```
+
+## BM_EDTA reproduction
+* Prerequisites:
+  1. Install [EDTA](https://github.com/oushujun/EDTA)
+```sh
+nextflow run ${pathTo/HiTE} -profile singularity \
+--genome ${pathTo/genome}/GCF_001433935.1_IRGSP-1.0_genomic.fna \
+--outdir ${output_dir} \
+--plant 1 \
+--BM_EDTA \
+--EDTA_home ${EDTA_home} \
+--species rice \
+--skip_HiTE
+
+# e.g., nextflow run HiTE -profile singularity \
+#--genome /home/hukang/EDTA/krf_test/rice/GCF_001433935.1_IRGSP-1.0_genomic.fna \
+#--outdir /homeb/hukang/KmerRepFinder_test/library/nextflow_test/rice/ \
+#--plant 1 \
+#--BM_EDTA \
+#--EDTA_home /home/hukang/EDTA \
+#--species rice \
+--skip_HiTE
+
+```
+
+
 3. 退出nextflow环境，激活HiTE环境
 ```sh
 conda deactivate
@@ -21,8 +68,6 @@ conda activate HiTE
 cd ${output_dir} && RepeatMasker -lib ${pathTo/curatedLib}/oryrep.ref -nolow -pa 40 ${output_dir}/confident_TE.cons.fa
 mkdir rm2_test
 cd rm2_test && rm -rf * && sh ${pathTo/RM2_test_script}/get_family_summary_paper.sh ${output_dir}/confident_TE.cons.fa.out >> ${output_dir}/res.log
-
-# 检查res.log文件，你会发现如下输出：
 
 ```
 5. 进行BM_EDTA测试
