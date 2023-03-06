@@ -2,6 +2,8 @@
 
 We have developed HiTE nextflow, which is very convenient for reproducing experimental results. If you do not know how to run HiTE nextflow, please refer to the [HiTE nextflow tutorial](https://github.com/CSU-KangHu/HiTE/wiki/Run-HiTE-with-Nextflow).
 
+The following is an example of reproducing the benchmarking of rice. You can reproduce the benchmarkings of other species in the same way.
+
 ## BM_RM2 reproduction
 * Prerequisites:
   1. Download the [Reference Genome](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/001/433/935/GCF_001433935.1_IRGSP-1.0/GCF_001433935.1_IRGSP-1.0_genomic.fna.gz) of Rice.
