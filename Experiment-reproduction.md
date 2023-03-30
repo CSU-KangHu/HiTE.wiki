@@ -16,7 +16,7 @@ nextflow run ${pathTo/HiTE} -profile singularity \
 --outdir ${output_dir} \
 --plant 1 \
 --BM_RM2 \
---species rice #[dmel, rice, cb, zebrafish], set --plant 0 if you choose the other three species
+--species rice #[dmel, rice, cb, zebrafish, maize], set --plant 0 if you choose the non-plant species
 
 # e.g., nextflow run HiTE -profile singularity \
 #--genome /home/hukang/EDTA/krf_test/rice/GCF_001433935.1_IRGSP-1.0_genomic.fna \
