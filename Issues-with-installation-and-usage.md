@@ -19,3 +19,7 @@ In the previous version of RepeatModeler2, such as 2.0.1, there was a minor bug 
 **2. High disk I/O**
 
 HiTE uses blastn multiple times in different steps, such as generating TE sequences with coarse boundaries, which consumes a lot of disk I/O when the genome contains abundant TE instances.
+
+**3. Long running time**
+
+The runtime of the program is dependent on the complexity of the input genome's repetitive regions. We recommend checking if the **longest_repeats_*.fa** files in the input directory are too large. These files contain all potential candidate repeat fragments on the genome (with overlaps). For example, during the potato test, **longest_repeats_0.fa** was 956MB in size and it took nearly **12** hours to filter out candidate TIR sequences with TIR+TSD structure (saved in **tir_tsd_0.fa**) on our machine with 40 CPU processors and 256 GB RAM. We suggest increasing the number of **CPU processors** to reduce the runtime. Alternatively, you can split the genome into smaller batches by setting the **--chunk_size** parameter, e.g., --chunk_size 200. However, you should keep in mind that this may result in the loss of some low-copy TEs.
