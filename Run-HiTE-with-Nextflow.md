@@ -14,7 +14,7 @@
 ### Option 1: Run HiTE nextflow with Singularity
 ```sh
 # If it is the first time you run with singularity (e.g., using -profile singularity), the following cmd will cache the dafault 
-# singularity image (docker://kanghu/hite:2.0.3) to the --singularity_cache directory (default: local_singularity_cache) first.
+# singularity image (docker://kanghu/hite:2.0.4) to the --singularity_cache directory (default: local_singularity_cache) first.
 # There will be a .img file in the --singularity_cache directory.
 
 nextflow run ${pathTo/HiTE} -profile singularity \
@@ -29,7 +29,7 @@ nextflow run ${pathTo/HiTE} -profile singularity \
 
 # Or
 # pull singularity image (once for all) before running the cmd.
-singularity pull HiTE.sif docker://kanghu/hite:2.0.3
+singularity pull HiTE.sif docker://kanghu/hite:2.0.4
 
 # run HiTE
 nextflow run ${pathTo/HiTE} -profile singularity \
@@ -45,7 +45,7 @@ nextflow run ${pathTo/HiTE} -profile singularity \
 ### Option 2: Run HiTE nextflow with Docker
 ```sh
 # pull docker image (once for all).
-docker pull docker://kanghu/hite:2.0.3
+docker pull docker://kanghu/hite:2.0.4
 
 nextflow run ${pathTo/HiTE} -profile docker \
 --genome ${genome} \
