@@ -22,8 +22,6 @@ HiTE uses blastn multiple times in different steps, such as generating TE sequen
 
 **3. Long running time**
 
-The runtime of the program is dependent on the complexity of the input genome's repetitive regions. We recommend checking if the **longest_repeats_*.fa** files in the input directory are too large. These files contain all potential candidate repeat fragments on the genome (with overlaps). 
+The runtime of the program depends on the size of the genome and the complexity of the repetitive regions.
 
-For example, during the potato test, **longest_repeats_0.fa** was 285 MB in size and it took **3.5** hours to filter out candidate TIR sequences with TIR+TSD structure (saved in **tir_tsd_0.fa**) on our machine with 40 CPU processors and 256 GB RAM. 
-
-We suggest increasing the number of **CPU processors** to reduce the runtime. Alternatively, you can split the genome into smaller batches by setting the **--chunk_size** parameter, e.g., --chunk_size 200. However, you should keep in mind that this may result in the loss of some low-copy TEs.
+**Solution**: We suggest increasing the number of CPU processors to reduce the runtime. Alternatively, you can split the genome into smaller batches by setting the `--chunk_size` parameter, e.g., `--chunk_size 200`. However, you should keep in mind that this may result in the loss of some low-copy TEs.
