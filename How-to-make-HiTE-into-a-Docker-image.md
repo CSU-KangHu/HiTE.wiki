@@ -9,9 +9,9 @@ cd HiTE/
 # run docker build
 # The docker tag name and user name should be consistent, such as kanghu
 # If the code changes, you need to add --no-cache
-docker build -t kanghu/hite:2.0.3 . 
+docker build -t kanghu/hite:2.0.4 . 
 
-docker push kanghu/hite:2.0.3
+docker push kanghu/hite:2.0.4
 ```
 
 # Run docker
@@ -29,7 +29,7 @@ singularity run -B ${host_path}:${container_path} \
 run HiTE with docker:
 
 ```sh
-docker run -v ${host_path}:${container_path} kanghu/hite:2.0.3 \
+docker run -v ${host_path}:${container_path} kanghu/hite:2.0.4 \
   python main.py \
   --genome ${genome} \
   --thread ${thread} \
