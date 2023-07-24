@@ -15,6 +15,8 @@ The following is an example of reproducing the benchmarking of rice. You can rep
 # run HiTE nextflow [support singularity, docker, and conda]
 # HiTE nextflow automatically allocates computing task resources, using a maximum of 40 threads and 200GB of memory.
 
+SINGULARITY_CACHEDIR=./
+export SINGULARITY_CACHEDIR
 singularity pull HiTE.sif docker://kanghu/hite:2.0.4
 
 nextflow run ${pathTo/HiTE} -profile singularity --singularity_name ${pathTo/HiTE.sif} \
