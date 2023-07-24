@@ -48,7 +48,7 @@ total present families:
 
 ## BM_EDTA evaluation
 * Prerequisites:
-  1. Install [EDTA](https://github.com/oushujun/EDTA)
+  1. Download EDTA: `git clone https://github.com/oushujun/EDTA.git`
 
 ```sh
 nextflow run ${pathTo/HiTE} -profile singularity \
