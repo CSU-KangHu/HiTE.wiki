@@ -1,6 +1,8 @@
 # Evaluation of HiTE Using BM_RM2 and BM_EDTA
 
-We have developed HiTE nextflow, which is very convenient for reproducing experimental results. If you do not know how to run HiTE nextflow, please refer to the [HiTE nextflow tutorial](https://github.com/CSU-KangHu/HiTE/wiki/Run-HiTE-with-Nextflow).
+We have developed HiTE nextflow, which is very convenient for reproducing experimental results. If you do not know how to run HiTE nextflow, please refer to the [HiTE nextflow tutorial](https://github.com/CSU-KangHu/HiTE/wiki/Run-HiTE-with-Nextflow). 
+
+When the program terminates unexpectedly, you can add the `-resume` parameter at the end of the command. Nextflow supports checkpoint resumption.
 
 The following is an example of reproducing the benchmarking of rice. You can reproduce the benchmarkings of other species in the same way.
 
