@@ -17,14 +17,14 @@ The following is an example of reproducing the benchmarking of rice. You can rep
 
 singularity pull HiTE.sif docker://kanghu/hite:2.0.4
 
-nextflow run ${pathTo/HiTE} -profile singularity --singularity_name HiTE.sif \
+nextflow run ${pathTo/HiTE} -profile singularity --singularity_name ${pathTo/HiTE.sif} \
 --genome ${pathTo/genome}/GCF_001433935.1_IRGSP-1.0_genomic.fna \
 --outdir ${output_dir} \
 --plant 1 \
 --BM_RM2 \
 --species rice #[dmel, rice, cb, zebrafish, maize, ath], set --plant 0 if you choose the non-plant species
 
-# e.g., nextflow run HiTE -profile singularity --singularity_name HiTE.sif \
+# e.g., nextflow run HiTE -profile singularity --singularity_name ${pathTo/HiTE.sif} \
 #--genome /home/hukang/EDTA/krf_test/rice/GCF_001433935.1_IRGSP-1.0_genomic.fna \
 #--outdir /homeb/hukang/KmerRepFinder_test/library/nextflow_test/rice/ \
 #--plant 1 \
@@ -32,7 +32,7 @@ nextflow run ${pathTo/HiTE} -profile singularity --singularity_name HiTE.sif \
 #--species rice
 
 # If you have already run HiTE and generated "confident_TE.cons.fa.classified" in the --outdir directory, you can choose to skip the HiTE step to save time.
-nextflow run ${pathTo/HiTE} -profile singularity --singularity_name HiTE.sif \
+nextflow run ${pathTo/HiTE} -profile singularity --singularity_name ${pathTo/HiTE.sif} \
 --genome ${pathTo/genome}/GCF_001433935.1_IRGSP-1.0_genomic.fna \
 --outdir ${output_dir} \
 --plant 1 \
@@ -54,7 +54,7 @@ total present families:
   1. Download EDTA: `git clone https://github.com/oushujun/EDTA.git`
 
 ```sh
-nextflow run ${pathTo/HiTE} -profile singularity --singularity_name HiTE.sif \
+nextflow run ${pathTo/HiTE} -profile singularity --singularity_name ${pathTo/HiTE.sif} \
 --genome ${pathTo/genome}/GCF_001433935.1_IRGSP-1.0_genomic.fna \
 --outdir ${output_dir} \
 --plant 1 \
@@ -63,7 +63,7 @@ nextflow run ${pathTo/HiTE} -profile singularity --singularity_name HiTE.sif \
 --species rice \
 --skip_HiTE
 
-# e.g., nextflow run HiTE -profile singularity --singularity_name HiTE.sif \
+# e.g., nextflow run HiTE -profile singularity --singularity_name ${pathTo/HiTE.sif} \
 #--genome /home/hukang/EDTA/krf_test/rice/GCF_001433935.1_IRGSP-1.0_genomic.fna \
 #--outdir /homeb/hukang/KmerRepFinder_test/library/nextflow_test/rice/ \
 #--plant 1 \
