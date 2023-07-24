@@ -6,8 +6,9 @@ The following is an example of reproducing the benchmarking of rice. You can rep
 
 ## BM_RM2 evaluation 
 * Prerequisites:
-  1. Download the [Reference Genome](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/001/433/935/GCF_001433935.1_IRGSP-1.0/GCF_001433935.1_IRGSP-1.0_genomic.fna.gz) of Rice.
-  2. Unzip the genome file and run [nextflow of HiTE](https://github.com/CSU-KangHu/HiTE/wiki/Run-HiTE-with-Nextflow)
+  1. Install nextflow: `conda create -n nextflow -c conda-forge -c bioconda nextflow==22.10.6` and `conda activate nextflow`.
+  2. Download the [Reference Genome](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/001/433/935/GCF_001433935.1_IRGSP-1.0/GCF_001433935.1_IRGSP-1.0_genomic.fna.gz) of Rice.
+  3. Unzip the genome file and run [nextflow of HiTE](https://github.com/CSU-KangHu/HiTE/wiki/Run-HiTE-with-Nextflow)
 ```sh
 # run HiTE nextflow [support singularity, docker, and conda]
 # HiTE nextflow automatically allocates computing task resources, using a maximum of 40 threads and 200GB of memory.
