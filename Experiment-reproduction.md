@@ -31,7 +31,7 @@ singularity run -B ${host_path}:${container_path} --pwd /HiTE HiTE.sif python ma
 --genome ${pathTo/genome}/GCF_001433935.1_IRGSP-1.0_genomic.fna \
 --outdir ${output_dir} \
 --plant 1 \
---BM_RM2 \
+--BM_RM2 1 \
 --species rice \
 --skip_HiTE
 
@@ -47,41 +47,12 @@ total present families:
 ## BM_EDTA evaluation
 * Prerequisites:
   1. Download EDTA: `git clone https://github.com/oushujun/EDTA.git`
-<!--
-```sh
-nextflow run ${pathTo/HiTE} -profile singularity --singularity_name ${pathTo/HiTE.sif} \
---genome ${pathTo/genome}/GCF_001433935.1_IRGSP-1.0_genomic.fna \
---outdir ${output_dir} \
---plant 1 \
---BM_EDTA \
---EDTA_home ${EDTA_home} \
---species rice \
---skip_HiTE
-
-# e.g., nextflow run HiTE -profile singularity --singularity_name ${pathTo/HiTE.sif} \
-#--genome /home/hukang/EDTA/krf_test/rice/GCF_001433935.1_IRGSP-1.0_genomic.fna \
-#--outdir /homeb/hukang/KmerRepFinder_test/library/rice/ \
-#--plant 1 \
-#--BM_EDTA \
-#--EDTA_home /home/hukang/EDTA \
-#--species rice \
-#--skip_HiTE
-
-# Check the "${output_dir}/HiTE.out.rand*.total.lib.report" file, you will find the following output:
-Sensitivity: 0.8995
-Specificity: 0.9700
-Accuracy: 0.9354
-Precision: 0.9665
-FDR: 0.0335
-F1 measure: 0.9318
-```
--->
 ```sh
 singularity run -B ${host_path}:${container_path} --pwd /HiTE HiTE.sif python main.py \
 --genome ${pathTo/genome}/GCF_001433935.1_IRGSP-1.0_genomic.fna \
 --outdir ${output_dir} \
 --plant 1 \
---BM_EDTA \
+--BM_EDTA 1 \
 --EDTA_home ${EDTA_home} \
 --species rice \
 --skip_HiTE
@@ -90,7 +61,7 @@ singularity run -B ${host_path}:${container_path} --pwd /HiTE HiTE.sif python ma
 #--genome /home/hukang/EDTA/krf_test/rice/GCF_001433935.1_IRGSP-1.0_genomic.fna \
 #--outdir /homeb/hukang/KmerRepFinder_test/library/rice/ \
 #--plant 1 \
-#--BM_EDTA \
+#--BM_EDTA 1 \
 #--EDTA_home /home/hukang/EDTA \
 #--species rice \
 #--skip_HiTE
