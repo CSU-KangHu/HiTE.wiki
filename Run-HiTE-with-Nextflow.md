@@ -73,7 +73,7 @@ nextflow run ${pathTo/HiTE} -profile conda \
 ```
 
 ### Option 4: Run HiTE nextflow with HPC
-It is currently possible to utilize HiTE on High-Performance Computing (HPC) clusters in slurm scheduling mode. Users can modify the relevant configurations in the **nextflow.config** file to configure **hpc.params** accordingly.
+It is currently possible to utilize HiTE on High-Performance Computing (HPC) clusters in slurm scheduling mode. Users need to modify the relevant configurations in the **nextflow.config** file to configure **hpc.params** accordingly.
 ```sh
 nextflow run ${pathTo/HiTE} -profile hpc,conda \
 --conda_name ${HiTE_env_path} \
