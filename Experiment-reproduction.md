@@ -33,7 +33,7 @@ singularity run -B ${host_path}:${container_path} --pwd /HiTE HiTE.sif python ma
 --plant 1 \
 --BM_RM2 1 \
 --species rice \
---skip_HiTE
+--skip_HiTE 1
 
 # Check the "${output_dir}/BM_RM2.log" file, you will find the following output:
 perfect 1:1 match:
@@ -55,7 +55,7 @@ singularity run -B ${host_path}:${container_path} --pwd /HiTE HiTE.sif python ma
 --BM_EDTA 1 \
 --EDTA_home ${EDTA_home} \
 --species rice \
---skip_HiTE
+--skip_HiTE 1
 
 # e.g., singularity run -B ${host_path}:${container_path} --pwd /HiTE HiTE.sif python main.py \
 #--genome /home/hukang/EDTA/krf_test/rice/GCF_001433935.1_IRGSP-1.0_genomic.fna \
@@ -64,7 +64,7 @@ singularity run -B ${host_path}:${container_path} --pwd /HiTE HiTE.sif python ma
 #--BM_EDTA 1 \
 #--EDTA_home /home/hukang/EDTA \
 #--species rice \
-#--skip_HiTE
+#--skip_HiTE 1
 
 # Check the "${output_dir}/BM_EDTA.log" file, you will find the following output:
 Sensitivity: 0.8995
