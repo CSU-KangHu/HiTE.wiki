@@ -45,7 +45,7 @@ nextflow run ${pathTo/HiTE} -profile singularity \
 ### Option 2: Run HiTE nextflow with Docker
 ```sh
 # pull docker image (once for all).
-docker pull docker://kanghu/hite:2.0.4
+docker pull kanghu/hite:2.0.4
 
 nextflow run ${pathTo/HiTE} -profile docker \
 --genome ${genome} \
