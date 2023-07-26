@@ -6,7 +6,7 @@ The following is an example of reproducing the benchmarking of rice. You can rep
 * Prerequisites:
   1. Download Singularity image of HiTE: `singularity pull HiTE.sif docker://kanghu/hite:2.0.4`
   2. Download the [Reference Genome](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/001/433/935/GCF_001433935.1_IRGSP-1.0/GCF_001433935.1_IRGSP-1.0_genomic.fna.gz) of Rice.
-  3. Unzip the genome file and run [nextflow of HiTE](https://github.com/CSU-KangHu/HiTE/wiki/Run-HiTE-with-Nextflow)
+  3. Unzip the genome file.
 
 ```sh
 # run HiTE.
