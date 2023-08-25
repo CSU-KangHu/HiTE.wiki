@@ -7,3 +7,5 @@ Welcome to the HiTE wiki! More tutorials will be updated continuously.
 [Run HiTE with Nextflow](https://github.com/CSU-KangHu/HiTE/wiki/Run-HiTE-with-Nextflow)
 
 [Experiment reproduction](https://github.com/CSU-KangHu/HiTE/wiki/Experiment-reproduction)
+
+[Application](https://github.com/CSU-KangHu/HiTE/wiki/TE-annotating-in-einkorn-assemblies-using-HiTE)
