@@ -1,4 +1,4 @@
-# Annotation of Wild and Domesticated Einkorn Transposable Elements (TEs)
+# TE Annotation of Wild and Domesticated Einkorn (undone)
 On August 2nd, 2023, Ahmed et al. published an article in the journal **Nature**, presenting chromosome-scale reference assemblies of one wild and one domesticated einkorn accession. Citation: Ahmed, H.I., Heuberger, M., Schoen, A. et al. Einkorn genomics sheds light on history of the oldest domesticated wheat. Nature 620, 830–838 (2023). https://doi.org/10.1038/s41586-023-06389-7
 
 ## Genome Data Download
