@@ -38,4 +38,5 @@ outdir=/public/home/hpc194701009/KmerRepFinder_test/library/HiTE_lib/TA299
 The HiTE annotation results for TA299 and TA10622 can be downloaded from [Google Drive (Uploading)]. Each directory contains three annotation results:
 1. TE consensus library.
 2. TE annotation files.
-3. Information of LTR on genome.
+3. LTR consensus library.
+4. Information of LTR on genome.
