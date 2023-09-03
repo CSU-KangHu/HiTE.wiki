@@ -10,9 +10,10 @@ The genome data for one Wild einkorn accession, TA299 (T. monococcum L. subsp. a
 https://datadryad.org/stash/dataset/doi:10.5061/dryad.v41ns1rxj
 
 ## Annotation Using HiTE
-### HiTE Run Script (TA299)
+### HiTE Run Script
 ```sh
 #!/bin/bash
+## script for TA299
 genome=/public/home/hpc194701009/KmerRepFinder_test/genome/TA299_v1.1.fasta
 outdir=/public/home/hpc194701009/KmerRepFinder_test/library/HiTE_lib/TA299
 /usr/bin/time -v /public/software/singularity/bin/singularity run -B /public/home/hpc194701009:/public/home/hpc194701009 \
@@ -22,17 +23,44 @@ outdir=/public/home/hpc194701009/KmerRepFinder_test/library/HiTE_lib/TA299
   --thread 40 \
   --outdir $outdir \
   --plant 1 \
-  --annotate 1
+  --annotate 1 \
+  --recover 1
+
+## script for 10622
+genome=/public/home/hpc194701009/KmerRepFinder_test/genome/TA10622_v1.1.fasta
+outdir=/public/home/hpc194701009/KmerRepFinder_test/library/HiTE_lib/TA10622
+/usr/bin/time -v /public/software/singularity/bin/singularity run -B /public/home/hpc194701009:/public/home/hpc194701009 \
+  --pwd /HiTE \
+  /public/home/hpc194701009/HiTE.sif python main.py \
+  --genome $genome \
+  --thread 40 \
+  --outdir $outdir \
+  --plant 1 \
+  --annotate 1 \
+  --recover 1
 ```
-### HiTE Runtime (TA299)
+### HiTE Runtime
+**TA299:**
 * User time (seconds): 8862122.13
 * System time (seconds): 444568.01
 * Percent of CPU this job got: 2535%
 * Elapsed (wall clock) time (h:mm:ss or m:ss): 101:57:57
 * Maximum resident set size (kbytes): 45811000
 
+**TA10622:**
+* User time (seconds): 9848244.47
+* System time (seconds): 422147.33
+* Percent of CPU this job got: 2219%
+* Elapsed (wall clock) time (h:mm:ss or m:ss): 128:32:37
+* Maximum resident set size (kbytes): 41827208
+
 ### TE Content in the Genome
-![image](https://github.com/CSU-KangHu/HiTE/assets/22925278/28cb0b48-a87b-4bae-91c5-4b894e6ae0eb)
+![1693713986167](https://github.com/CSU-KangHu/HiTE/assets/22925278/6a5aa535-0706-47b1-a127-90a761f92107)
+
+We observed that the TE content of the two genomes is relatively similar, with LTR elements such as Copia and Gypsy being the main components. However, we also noticed differences in the content of TIR transposons. Since TIR transposons are shorter and more likely to insert into gene regulatory regions than LTR transposons, the difference in TIR content is likely to be an important factor contributing to the differences between wild and domesticated einkorn. 
+
+HiTE provides two TE annotation files for the two genomes, which can be used by researchers to further analyze which TEs may be involved in gene regulation. This is also one of our future work. Our current work is to use HiTE to create a multi-species TE database, which provides visual analysis of the positional relationships between TEs and genes. The link of database is [http://vlab.csu.edu.cn/WebTE/#home](http://vlab.csu.edu.cn/WebTE/#home).
+
 
 ### HiTE Results Download:
 The HiTE annotation results for TA299 and TA10622 can be downloaded from [Google Drive (Uploading)].
