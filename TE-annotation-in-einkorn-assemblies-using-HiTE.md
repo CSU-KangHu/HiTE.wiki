@@ -63,7 +63,7 @@ HiTE provides two TE annotation files for the two genomes, which can be used by 
 
 
 ### HiTE Results Download:
-The HiTE annotation results for TA299 and TA10622 can be downloaded from [Google Drive (Uploading)].
+The HiTE annotation results for TA299 and TA10622 can be downloaded from [https://github.com/CSU-KangHu/EinkornTEAnnotation](https://github.com/CSU-KangHu/EinkornTEAnnotation).
 This link contains the following datasets:
   
 * **HiTE.gff**        :       the TE annotated file of HiTE
