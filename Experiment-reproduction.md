@@ -1,5 +1,9 @@
 # Evaluation of HiTE Using BM_RM2 and BM_EDTA
 
+Due to the fact that Repbase is a paid database, you have to download the Repbase data from [https://www.girinst.org/repbase/](https://www.girinst.org/repbase/) before reproducing our experiments. The latest version available is RepBase28.06.fasta.tar.
+
+After downloading the data, copy the files **athrep.ref, cbrrep.ref, drorep.ref, maize.ref, oryrep.ref, and zebrep.ref** to the HiTE/library directory. For instance, you should include **HiTE/library/oryrep.ref** to reproduce the experiments related to rice.
+
 The following is an example of reproducing the benchmarking of rice. You can reproduce the benchmarkings of other species in the same way.
 
 ## BM_RM2 evaluation 
