@@ -4,11 +4,11 @@ Due to the fact that Repbase is a paid database, you have to download the Repbas
 
 After downloading the data, copy the files **athrep.ref, cbrrep.ref, drorep.ref, maize.ref, oryrep.ref, and zebrep.ref** to the HiTE/library directory. For instance, you should include **HiTE/library/oryrep.ref** to reproduce the experiments related to rice.
 
-The following is an example of reproducing the benchmarking of rice. You can reproduce the benchmarkings of other species in the same way.
+Here is an example demonstrating how to reproduce the benchmarking of rice using the **Singularity** method. Additionally, you can use alternative execution methods like **Conda** and **Docker**, just make sure to include the necessary parameters such as "--BM_RM2 1" and "--species rice", as needed.
 
 ## BM_RM2 evaluation 
 * Prerequisites:
-  1. Download Singularity image of HiTE: `singularity pull HiTE.sif docker://kanghu/hite:2.0.4`
+  1. Download Singularity image of HiTE: `singularity pull HiTE.sif docker://kanghu/hite:3.0.0`
   2. Download the [Reference Genome](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/001/433/935/GCF_001433935.1_IRGSP-1.0/GCF_001433935.1_IRGSP-1.0_genomic.fna.gz) of Rice.
   3. Unzip the genome file.
 
@@ -41,11 +41,11 @@ singularity run -B ${host_path}:${container_path} --pwd /HiTE HiTE.sif python ma
 
 # Check the "${output_dir}/BM_RM2.log" file, you will find the following output:
 perfect 1:1 match:
-1007 perfect.families
+939 perfect.families
 number of good families:
 91 good.families
 total present families:
-1469 present.all.families
+1381 present.all.families
 ```
 
 ## BM_EDTA evaluation
@@ -71,12 +71,12 @@ singularity run -B ${host_path}:${container_path} --pwd /HiTE HiTE.sif python ma
 #--skip_HiTE 1
 
 # Check the "${output_dir}/BM_EDTA.log" file, you will find the following output:
-Sensitivity: 0.8995
-Specificity: 0.9700
-Accuracy: 0.9354
-Precision: 0.9665
-FDR: 0.0335
-F1 measure: 0.9318
+Sensitivity: 0.8911
+Specificity: 0.9718
+Accuracy: 0.9322
+Precision: 0.9682
+FDR: 0.0318
+F1 measure: 0.9281
 ```
 
 Congratulations! You have completed the BM_RM2 and BM_EDTA experimental reproductions of HiTE.
