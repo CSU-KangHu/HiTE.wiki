@@ -1,18 +1,18 @@
 ## Prerequisites:
-### Downloading Repbase Data
-1. As Repbase is a paid database, you must download the Repbase data from [https://www.girinst.org/repbase/](https://www.girinst.org/repbase/) before reproducing our experiments. For example, download RepBase26.05.fasta.tar.
-2. After downloading the data, copy the files **athrep.ref, cbrrep.ref, drorep.ref, maize.ref, oryrep.ref, and zebrep.ref** to the ${HiTE/library} directory. For instance, include **HiTE/library/oryrep.ref** to replicate experiments related to rice.
+### 1. Downloading Repbase Data
+* As Repbase is a paid database, you must download the Repbase data from [https://www.girinst.org/repbase/](https://www.girinst.org/repbase/) before reproducing our experiments. For example, download _RepBase26.05.fasta.tar_.
+* After downloading the data, copy the files **athrep.ref, cbrrep.ref, drorep.ref, maize.ref, oryrep.ref, and zebrep.ref** to the ${HiTE/library} directory. For instance, include **HiTE/library/oryrep.ref** to replicate experiments related to rice.
 
-### Downloading Genome Data
+### 2. Downloading Genome Data
 Download the [Reference Genome](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/001/433/935/GCF_001433935.1_IRGSP-1.0/GCF_001433935.1_IRGSP-1.0_genomic.fna.gz) of Rice.
 
-## Installing HiTE
+### 3. Installing HiTE
 [Installation Guide](https://github.com/CSU-KangHu/HiTE#install)
 
-## Downloading EDTA
+### 4. Downloading EDTA
 Download EDTA: `git clone https://github.com/oushujun/EDTA.git`
 
-## 1. One-Step Execution and Replication of Benchmarking Results
+## One-Step Execution and Replication of Benchmarking Results
 ```sh
 python main.py \
  --genome ${pathTo/genome}/GCF_001433935.1_IRGSP-1.0_genomic.fna \
@@ -23,6 +23,7 @@ python main.py \
  --BM_EDTA 1 \
  --EDTA_home ${EDTA_home} \
  --BM_HiTE 1 \
+ --coverage_threshold 0.95 \ # Switch to 0.99 if you prefer a more stringent threshold.
  --species rice #[dmel, rice, cb, zebrafish, maize, ath], set --plant 0 if you choose the non-plant species
  
  # Example command: python main.py \
@@ -34,12 +35,13 @@ python main.py \
  # --BM_EDTA 1 \
  # --EDTA_home /home/hukang/EDTA \
  # --BM_HiTE 1 \
+ # --coverage_threshold 0.95 \
  # --species rice
 
 # The benchmarking results can be found at "${output_dir}/BM_RM2.log, ${output_dir}/BM_EDTA.log, ${output_dir}/BM_HiTE.log".
 ```
 
-## 2. Step by Step
+## Step by Step Execution and Replication of Benchmarking Results
 ```sh
 # 1. Run HiTE.
 python main.py \
@@ -62,6 +64,7 @@ python main.py \
  --plant 1 \
  --skip_HiTE 1 \
  --BM_RM2 1 \
+ --coverage_threshold 0.95 \ # Switch to 0.99 if you prefer a more stringent threshold.
  --species rice #[dmel, rice, cb, zebrafish, maize, ath], set --plant 0 if you choose the non-plant species
  
  # Example command: python main.py \
@@ -71,6 +74,7 @@ python main.py \
  # --plant 1 \
  # --skip_HiTE 1 \
  # --BM_RM2 1 \
+ # --coverage_threshold 0.95 \
  # --species rice
 
 # The benchmarking results can be found at "${output_dir}/BM_RM2.log".
@@ -112,6 +116,7 @@ python main.py \
  --BM_EDTA 0 \
  --EDTA_home ${EDTA_home} \
  --BM_HiTE 1 \
+ --coverage_threshold 0.95 \ # Switch to 0.99 if you prefer a more stringent threshold.
  --species rice #[dmel, rice, cb, zebrafish, maize, ath], set --plant 0 if you choose the non-plant species
  
  # Example command: python main.py \
@@ -124,6 +129,7 @@ python main.py \
  # --BM_EDTA 0 \
  # --EDTA_home /home/hukang/EDTA \
  # --BM_HiTE 1 \
+ # --coverage_threshold 0.95 \
  # --species rice
 
 # The benchmarking results can be found at "${output_dir}/BM_HiTE.log".
