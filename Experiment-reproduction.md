@@ -10,7 +10,10 @@ Download the [Reference Genome](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/001
 [Installation Guide](https://github.com/CSU-KangHu/HiTE#install)
 
 ### 4. Downloading EDTA
-Download EDTA: `git clone https://github.com/oushujun/EDTA.git`
+```sh
+cd ${pathTo}/HiTE
+git clone https://github.com/oushujun/EDTA.git
+```
 
 ## One-Step Execution and Replication of Benchmarking Results
 ```sh
