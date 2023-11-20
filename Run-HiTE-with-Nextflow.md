@@ -121,17 +121,19 @@ nextflow run ${pathTo/HiTE} -profile hpc,conda \
 
 # HiTE Nextflow Test Report
 ## Pipeline of HiTE nextflow
-![image](https://user-images.githubusercontent.com/22925278/223437492-6816beeb-f393-4bd2-bad7-66bd2f6cfa2b.png)
+![pipeline_dag_2023-11-20_14-55-53](https://github.com/CSU-KangHu/HiTE/assets/22925278/21ae7154-5084-4464-b4b5-e299de9aae69)
 
 * **EnvCheck**: Checks the software dependencies required.
-* **LTR**: Detects LTR transposons based on the input genome.
-* **splitGenome**: Divides the genome into chunks; each chunk has no data dependence and can be distributed to multiple nodes for parallel computing.
-* **coarseBoundary**: Performs pairwise alignment on the chunk genome and determines the coarse-grained boundaries of transposable elements (TEs).
-* **TIR**: Identifies TIR transposons with fine-grained boundaries determined from the coarse-grained boundaries of TEs.
-* **Helitron**: Identifies Helitron transposons with fine-grained boundaries determined from the coarse-grained boundaries of TEs.
-* **OtherTE**: Identifies non-LTR transposons based on the coarse-grained boundaries of TEs using homology searches.
-* **UnwrapNested**: Unwraps nested TEs.
-* **BuildLib**: Builds and classifies TE instances using cd-hit and RepeatClassifier.
+* **splitGenome**: Segments the genome into independent chunks suitable for parallel processing across multiple nodes.
+* **LTR**: Detects LTR transposons within the provided genome data.
+* **OtherTE**: Identifies non-LTR transposons using homology searches.
+* **merge_ltr_other**: A preliminary step ensuring the execution of LTR and homology-based non-LTR transposons before the TE identification process.
+* **TE_identification**: Identifies non-LTR, TIR, and Helitron elements.
+* **BuildLib**: Unwraps nested TEs and generates TE consensus sequences.
+* **ClassifyLib**: Classifies TE consensus sequences utilizing RepeatClassifier.
+* **annotate_genome**: Annotates the genome using identified TE families.
+* **benchmarking**: Performs benchmarking replication.
+* **CleanLib**: Deletes temporary files from the output directory.
 
 ## Resource Utilization Test
 **Note**: due to the use of multiple processes in the process of nextflow, the memory displayed by nextflow is much higher than the real memory.
