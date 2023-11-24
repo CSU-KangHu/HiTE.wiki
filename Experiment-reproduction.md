@@ -1,6 +1,6 @@
 ## Prerequisites:
 ### 1. Downloading Repbase Data
-* As Repbase is a paid database, you must download the Repbase data from [https://www.girinst.org/repbase/](https://www.girinst.org/repbase/) before reproducing our experiments. For example, download _RepBase26.05.fasta.tar_.
+* As Repbase is a paid database, you must download the Repbase data from [https://www.girinst.org/server/RepBase/index.php](https://www.girinst.org/server/RepBase/index.php) before reproducing our experiments. For example, download _RepBase26.05.fasta.tar_.
 * After downloading the data, copy the files **athrep.ref, cbrrep.ref, drorep.ref, maize.ref, oryrep.ref, and zebrep.ref** to the **${pathToHiTE}/library** directory. For instance, include **HiTE/library/oryrep.ref** to replicate experiments related to rice.
 
 ### 2. Downloading Genome Data
