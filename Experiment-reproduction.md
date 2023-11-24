@@ -36,7 +36,7 @@ python main.py \
  # --plant 1 \
  # --BM_RM2 1 \
  # --BM_EDTA 1 \
- # --EDTA_home /home/hukang/EDTA \
+ # --EDTA_home /home/hukang/HiTE/EDTA \
  # --BM_HiTE 1 \
  # --coverage_threshold 0.95 \
  # --species rice
@@ -103,7 +103,7 @@ python main.py \
  # --skip_HiTE 1 \
  # --BM_RM2 0 \
  # --BM_EDTA 1 \
- # --EDTA_home /home/hukang/EDTA \
+ # --EDTA_home /home/hukang/HiTE/EDTA \
  # --species rice
 
 # The benchmarking results can be found at "${output_dir}/BM_EDTA.log".
@@ -130,7 +130,7 @@ python main.py \
  # --skip_HiTE 1 \
  # --BM_RM2 0 \
  # --BM_EDTA 0 \
- # --EDTA_home /home/hukang/EDTA \
+ # --EDTA_home /home/hukang/HiTE/EDTA \
  # --BM_HiTE 1 \
  # --coverage_threshold 0.95 \
  # --species rice
