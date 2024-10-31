@@ -16,7 +16,7 @@ To run Nextflow, you will need a minimum of 36 threads. The recommended hardware
 ### Option 1: Run HiTE nextflow with Singularity
 ```sh
 # If it is the first time you run with singularity (e.g., using -profile singularity), the following cmd will cache the dafault 
-# singularity image (docker://kanghu/hite:3.0.0) to the --singularity_cache directory (default: local_singularity_cache) first.
+# singularity image (docker://kanghu/hite:3.2.0) to the --singularity_cache directory (default: local_singularity_cache) first.
 # There will be a .img file in the --singularity_cache directory.
 
 # The options "--genome" and "--outdir" need to be specified as absolute paths.
@@ -34,7 +34,7 @@ nextflow run ${pathTo/HiTE} -profile singularity \
 
 ***
 # pull singularity image (once for all) before running the cmd.
-singularity pull HiTE.sif docker://kanghu/hite:3.0.0
+singularity pull HiTE.sif docker://kanghu/hite:3.2.0
 # run HiTE
 # The options "--genome" and "--outdir" need to be specified as absolute paths.
 nextflow run ${pathTo/HiTE} -profile singularity \
@@ -50,7 +50,7 @@ nextflow run ${pathTo/HiTE} -profile singularity \
 ### Option 2: Run HiTE nextflow with Docker
 ```sh
 # pull docker image (once for all).
-docker pull kanghu/hite:3.0.0
+docker pull kanghu/hite:3.2.0
 
 # The options "--genome" and "--outdir" need to be specified as absolute paths.
 nextflow run ${pathTo/HiTE} -profile docker \
