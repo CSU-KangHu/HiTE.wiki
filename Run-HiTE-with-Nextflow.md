@@ -10,8 +10,11 @@ To run Nextflow, you will need a minimum of 36 threads. The recommended hardware
 # download HiTE
 2. git clone https://github.com/CSU-KangHu/HiTE.git
 
+# Grant execution permissions for the required tools.
+3. cd HiTE && chmod +x tools/* bin/NeuralTE/tools/* bin/LTR_FINDER_parallel-master/bin/LTR_FINDER.x86_64-1.0.7/ltr_finder
+
 # activate nextflow
-3. conda activate nextflow
+4. conda activate nextflow
 ```
 ### Option 1: Run HiTE nextflow with Singularity
 ```sh
@@ -100,18 +103,21 @@ nextflow run ${pathTo/HiTE} -profile hpc,conda \
 # download HiTE
 1. git clone https://github.com/CSU-KangHu/HiTE.git
 
+# Grant execution permissions for the required tools.
+2. cd HiTE && chmod +x tools/* bin/NeuralTE/tools/* bin/LTR_FINDER_parallel-master/bin/LTR_FINDER.x86_64-1.0.7/ltr_finder
+
 # Find the **yml** file in the project directory and run
-2. cd HiTE && conda env create --name HiTE -f environment.yml
+3. cd HiTE && conda env create --name HiTE -f environment.yml
 
 # activate HiTE
-3. conda activate HiTE
+4. conda activate HiTE
 
 # install nextflow into HiTE
-4. conda install -c conda-forge -c bioconda nextflow==22.10.6
+5. conda install -c conda-forge -c bioconda nextflow==22.10.6
 
 # run HiTE nextflow
 # The options "--genome" and "--outdir" need to be specified as absolute paths.
-5. nextflow run ${pathTo/HiTE} --genome ${genome} --outdir ${output_dir}
+6. nextflow run ${pathTo/HiTE} --genome ${genome} --outdir ${output_dir}
 
 # e.g., nextflow run /public/home/hpc194701009/HiTE \
 #       --genome /public/home/hpc194701009/HiTE/demo/genome.fa \
