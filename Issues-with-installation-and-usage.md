@@ -12,11 +12,13 @@ This error is caused by the incompatibility between the local perl of the system
 # Usage issues
 **1. Classification Failure**
 
-If you encounter the following error in the console output log, it indicates that the versions of numpy and pandas are mismatched. 
+If you encounter the following error in the console output log, please run the command that caused the error (e.g., `python .../Classifier.py --data ...`) to locate the actual issue.
 
 ![image](https://github.com/user-attachments/assets/cbe5c12f-2e9b-4fdb-98d5-a3cba4b4bc52)
 
-Please follow the steps below to ensure that the numpy and pandas versions in your conda HiTE environment are correct.
+**Solution:** We’ve observed that issues can vary for each user. For example, some users have encountered compatibility problems with `pandas` and `numpy`, typically due to conflicts between the system and conda environment versions. Please ensure that your conda environment for HiTE uses `numpy==1.19.5` and `pandas==1.4.4`.
+
+Follow these steps to check the `numpy` and `pandas` versions in your conda HiTE environment:
 
 ```sh
 (HiTE) hukang@bio1:~/test/HiTE$ python
@@ -31,7 +33,19 @@ Type "help", "copyright", "credits" or "license" for more information.
 1.4.4
 ```
 
-If the versions are incorrect, use `pip install numpy==1.19.5` and `pip install pandas==1.4.4` to install the correct versions.
+If the versions are incorrect, use the following commands to install the correct versions:
+
+```sh
+pip install numpy==1.19.5
+pip install pandas==1.4.4
+```
+
+Additionally, some users have encountered permission issues. Please ensure that you run the following command to set the necessary permissions:
+
+```bash
+cd HiTE && chmod +x tools/* bin/NeuralTE/tools/* bin/LTR_FINDER_parallel-master/bin/LTR_FINDER.x86_64-1.0.7/ltr_finder
+```
+
 
 **2. High disk I/O**
 
