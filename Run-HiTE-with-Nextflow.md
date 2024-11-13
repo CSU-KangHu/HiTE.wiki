@@ -11,7 +11,7 @@ To run Nextflow, you will need a minimum of 36 threads. The recommended hardware
 2. git clone https://github.com/CSU-KangHu/HiTE.git
 
 # Grant execution permissions for the required tools.
-3. cd HiTE && chmod +x tools/* bin/NeuralTE/tools/* bin/LTR_FINDER_parallel-master/bin/LTR_FINDER.x86_64-1.0.7/ltr_finder
+3. cd HiTE && python configure.py
 
 # activate nextflow
 4. conda activate nextflow
