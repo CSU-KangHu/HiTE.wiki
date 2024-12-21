@@ -9,3 +9,5 @@ Welcome to the HiTE wiki! More tutorials will be updated continuously.
 [Experiment reproduction](https://github.com/CSU-KangHu/HiTE/wiki/Experiment-reproduction)
 
 [Application](https://github.com/CSU-KangHu/HiTE/wiki/TE-annotation-in-einkorn-assemblies-using-HiTE)
+
+[PanTE tutorial](https://github.com/CSU-KangHu/HiTE/wiki/panHiTE-tutorial)
