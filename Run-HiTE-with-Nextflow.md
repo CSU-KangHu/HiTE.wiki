@@ -22,47 +22,47 @@ To run Nextflow, you will need a minimum of 36 threads. The recommended hardware
 # singularity image (docker://kanghu/hite:3.2.0) to the --singularity_cache directory (default: local_singularity_cache) first.
 # There will be a .img file in the --singularity_cache directory.
 
-# The options "--genome" and "--outdir" need to be specified as absolute paths.
+# The options "--genome" and "--out_dir" need to be specified as absolute paths.
 nextflow run ${pathTo/HiTE} -profile singularity \
 --genome ${genome} \
---outdir ${output_dir}
+--out_dir ${output_dir}
 
 ***
 # The downloaded .img file can be used then, without being downloaded again:
-# The options "--genome" and "--outdir" need to be specified as absolute paths.
+# The options "--genome" and "--out_dir" need to be specified as absolute paths.
 nextflow run ${pathTo/HiTE} -profile singularity \
 --singularity_cache local_singularity_cache \
 --genome ${genome} \
---outdir ${output_dir}
+--out_dir ${output_dir}
 
 ***
 # pull singularity image (once for all) before running the cmd.
 singularity pull HiTE.sif docker://kanghu/hite:3.2.0
 # run HiTE
-# The options "--genome" and "--outdir" need to be specified as absolute paths.
+# The options "--genome" and "--out_dir" need to be specified as absolute paths.
 nextflow run ${pathTo/HiTE} -profile singularity \
 --singularity_name HiTE.sif \
 --genome ${genome} \
---outdir ${output_dir}
+--out_dir ${output_dir}
 
 # e.g., nextflow run /public/home/hpc194701009/HiTE \
 #       -profile singularity \
 #       --genome /public/home/hpc194701009/HiTE/demo/genome.fa \
-#       --outdir /public/home/hpc194701009/HiTE/demo/test
+#       --out_dir /public/home/hpc194701009/HiTE/demo/test
 ```
 ### Option 2: Run HiTE nextflow with Docker
 ```sh
 # pull docker image (once for all).
 docker pull kanghu/hite:3.2.0
 
-# The options "--genome" and "--outdir" need to be specified as absolute paths.
+# The options "--genome" and "--out_dir" need to be specified as absolute paths.
 nextflow run ${pathTo/HiTE} -profile docker \
 --genome ${genome} \
---outdir ${output_dir}
+--out_dir ${output_dir}
 
 # e.g., nextflow run /public/home/hpc194701009/HiTE -profile docker \
 #       --genome /public/home/hpc194701009/HiTE/demo/genome.fa \
-#       --outdir /public/home/hpc194701009/HiTE/demo/test
+#       --out_dir /public/home/hpc194701009/HiTE/demo/test
 ```
 ### Option 3: Run HiTE nextflow with Conda
 ```sh
@@ -70,31 +70,31 @@ nextflow run ${pathTo/HiTE} -profile docker \
 cd HiTE
 conda env create --name HiTE -f environment.yml
 
-# The options "--genome" and "--outdir" need to be specified as absolute paths.
+# The options "--genome" and "--out_dir" need to be specified as absolute paths.
 nextflow run ${pathTo/HiTE} -profile conda \
 --conda_name ${HiTE_env_path} \
 --genome ${genome} \
---outdir ${output_dir}
+--out_dir ${output_dir}
 
 # e.g., nextflow run /public/home/hpc194701009/HiTE -profile conda \
 #       --conda_name /public/home/hpc194701009/anaconda3/envs/HiTE \
 #       --genome /public/home/hpc194701009/HiTE/demo/genome.fa \
-#       --outdir /public/home/hpc194701009/HiTE/demo/test
+#       --out_dir /public/home/hpc194701009/HiTE/demo/test
 ```
 
 ### Option 4: Run HiTE nextflow with HPC
 It is currently possible to utilize HiTE on High-Performance Computing (HPC) clusters in slurm scheduling mode. Users need to modify the relevant configurations in the **nextflow.config** file to configure **hpc.params** accordingly.
 ```sh
-# The options "--genome" and "--outdir" need to be specified as absolute paths.
+# The options "--genome" and "--out_dir" need to be specified as absolute paths.
 nextflow run ${pathTo/HiTE} -profile hpc,conda \
 --conda_name ${HiTE_env_path} \
 --genome ${genome} \
---outdir ${output_dir}
+--out_dir ${output_dir}
 
 # e.g., nextflow run /public/home/hpc194701009/HiTE -profile hpc,conda \
 #       --conda_name /public/home/hpc194701009/anaconda3/envs/HiTE \
 #       --genome /public/home/hpc194701009/HiTE/demo/genome.fa \
-#       --outdir /public/home/hpc194701009/HiTE/demo/test
+#       --out_dir /public/home/hpc194701009/HiTE/demo/test
 ```
 
 ## Method2
@@ -116,12 +116,12 @@ nextflow run ${pathTo/HiTE} -profile hpc,conda \
 5. conda install -c conda-forge -c bioconda nextflow==22.10.6
 
 # run HiTE nextflow
-# The options "--genome" and "--outdir" need to be specified as absolute paths.
-6. nextflow run ${pathTo/HiTE} --genome ${genome} --outdir ${output_dir}
+# The options "--genome" and "--out_dir" need to be specified as absolute paths.
+6. nextflow run ${pathTo/HiTE} --genome ${genome} --out_dir ${output_dir}
 
 # e.g., nextflow run /public/home/hpc194701009/HiTE \
 #       --genome /public/home/hpc194701009/HiTE/demo/genome.fa \
-#       --outdir /public/home/hpc194701009/HiTE/demo/test
+#       --out_dir /public/home/hpc194701009/HiTE/demo/test
 ```
 
 
