@@ -25,7 +25,7 @@
 nextflow run ${pathTo/HiTE} -profile singularity \
 --genome ${genome} \
 --out_dir ${output_dir} \
---threads 40
+--threads ${threads}
 
 ***
 # The downloaded .img file can be used then, without being downloaded again:
@@ -34,7 +34,7 @@ nextflow run ${pathTo/HiTE} -profile singularity \
 --singularity_cache local_singularity_cache \
 --genome ${genome} \
 --out_dir ${output_dir} \
---threads 40
+--threads ${threads}
 
 ***
 # pull singularity image (once for all) before running the cmd.
@@ -45,7 +45,7 @@ nextflow run ${pathTo/HiTE} -profile singularity \
 --singularity_name HiTE.sif \
 --genome ${genome} \
 --out_dir ${output_dir} \
---threads 40
+--threads ${threads}
 
 # e.g., nextflow run /public/home/hpc194701009/HiTE \
 #       -profile singularity \
@@ -62,7 +62,7 @@ docker pull kanghu/hite:3.2.0
 nextflow run ${pathTo/HiTE} -profile docker \
 --genome ${genome} \
 --out_dir ${output_dir} \
---threads 40
+--threads ${threads}
 
 # e.g., nextflow run /public/home/hpc194701009/HiTE -profile docker \
 #       --genome /public/home/hpc194701009/HiTE/demo/genome.fa \
@@ -80,7 +80,7 @@ nextflow run ${pathTo/HiTE} -profile conda \
 --conda_name ${HiTE_env_path} \
 --genome ${genome} \
 --out_dir ${output_dir} \
---threads 40
+--threads ${threads}
 
 # e.g., nextflow run /public/home/hpc194701009/HiTE -profile conda \
 #       --conda_name /public/home/hpc194701009/anaconda3/envs/HiTE \
@@ -97,7 +97,7 @@ nextflow run ${pathTo/HiTE} -profile hpc,conda \
 --conda_name ${HiTE_env_path} \
 --genome ${genome} \
 --out_dir ${output_dir} \
---threads 40
+--threads ${threads}
 
 # e.g., nextflow run /public/home/hpc194701009/HiTE -profile hpc,conda \
 #       --conda_name /public/home/hpc194701009/anaconda3/envs/HiTE \
