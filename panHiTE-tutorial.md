@@ -2,7 +2,7 @@
 ![Version](https://img.shields.io/badge/version-1.0.0-orange)
 
 ## panHiTE
-![image](https://github.com/user-attachments/assets/f7b06661-6384-4095-8135-09f2afa04eae)
+![image](https://github.com/user-attachments/assets/8773346a-9ed2-4602-ac29-3be35d675ca7)
 
 We’re excited to announce a major update to HiTE, now featuring the powerful panHiTE functionality. This new workflow is specifically designed for population genomics, streamlining TE annotation and analysis across multiple genomes.
 
