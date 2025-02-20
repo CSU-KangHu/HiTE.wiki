@@ -14,13 +14,16 @@ Key features in this release include:
 
 ## Table of Contents
 - [panHiTE Tutorial](#tutorial)
-  - [Installation via Conda](#install_conda)
-  - [Install Required R Packages](#install_r)
+  - [Tool Preparation](#tool_pre)
+    - [Install Nextflow](#install_nf)
+    - [Installation via Conda](#install_conda)
+    - [Installation via Singularity](#install_singularity)
+    - [Installation via Docker](#install_docker)
   - [Data Preparation](#data)
-  - [Running panHiTE through Nextflow](#run)
+  - [Run pipeline](#run)
     - [Full Workflow](#full_workflow)
     - [Skipping TIDELs Detection Workflow](#skip_de)
-    - [panTE detection and annotation Workflow](#only_panTE)
+    - [Only panTE detection Workflow](#only_panTE)
     - [Running on HPC Platform](#run_hpc)
     - [Checking the Output](#check_output)
     - [Checkpoint Recovery](#nextflow_restore)
@@ -31,20 +34,24 @@ Key features in this release include:
 
 In this tutorial, we'll demonstrate how to use panHiTE with a demo data.
 
-### <a name="install_conda"></a>1. Installation via Conda
-*(Docker and Singularity versions will be available once panHiTE stabilizes.)*
+### <a name="tool_pre"></a>1. Tool Preparation
 
+#### <a name="install_nf"></a>Install Nextflow
 ```bash
 # 1. Install Nextflow
 conda create -n nextflow -c conda-forge -c bioconda nextflow==24.10.3
 
 # 2. Download HiTE
 git clone https://github.com/CSU-KangHu/HiTE.git
+```
 
-# 3. Grant execution permissions for the required tools.
+#### <a name="install_conda"></a>Option 1. Installation via Conda
+###### 1. Install Conda environment
+```bash
+# 1. Grant execution permissions for the required tools.
 cd HiTE && python configure.py
 
-# 4. Create the HiTE environment and record the environment path
+# 2. Create the HiTE environment and record the environment path
 source ~/.bashrc # or open a new terminal
 conda env create --name HiTE -f environment.yml
 conda activate HiTE
@@ -53,7 +60,8 @@ which python
 # Record this path as it will be used later: /home/xxx/miniconda3/envs/HiTE
 ```
 
-### <a name="install_r"></a>2. Install Required R Packages
+###### 2. Install Required R Packages
+
 To install R packages, you may need to configure the CRAN mirror first. For example, to use the default CRAN mirror, add the following configuration to your `~/.Rprofile` file:
 
 ```R
@@ -99,10 +107,26 @@ R
 > library(ggplot2)
 ```
 
+#### <a name="install_singularity"></a>Option 2. Installation via Singularity
+```sh
+# pull singularity image (once for all). There will be a HiTE.sif file.
+singularity pull HiTE.sif docker://kanghu/hite:3.3.2
+```
 
-### <a name="data"></a>3. Data Preparation
+#### <a name="install_docker"></a>Option 3. Installation via Docker
+```sh
+# pull docker image (once for all).
+docker pull kanghu/hite:3.3.2
+```
+For those unable to download images from Docker Hub, we have uploaded the Docker and Singularity images to Zenodo: [https://zenodo.org/records/14881832](https://zenodo.org/records/14881832).
+```sh
+# Load the Docker image
+docker load -i hite_docker_3.3.2.tar
+```
 
-Download the [demo data](https://zenodo.org/records/14280542) from Zenodo.
+### <a name="data"></a>2. Data Preparation
+
+Download the [demo data](https://zenodo.org/records/14893504) from Zenodo.
 A complete genome assembly, annotation, and RNA-seq reads data were downloaded from the publication: _Kang M, Wu H, Liu H, Liu W, Zhu M, Han Y, Liu W, Chen C, Song Y, Tan L, Yin K. *The pan-genome and local adaptation of Arabidopsis thaliana.* Nature Communications. 2023 Oct 6;14(1):6259_.
 
 1. `pan_genomes_dir` (**Required**)  
@@ -120,7 +144,7 @@ A complete genome assembly, annotation, and RNA-seq reads data were downloaded f
     # genome_name   gene_annotation_name    is_paired (1:True/0:False)      Illumina RNA-seq reads (tab-delimited)
     44.ket_10.fa    44.ket_10.gff   1       CRR624282_Chr1_f1.fq.gz CRR624282_Chr1_r2.fq.gz
     02.tibet.fa     02.tibet.gff    1       CRR624279_Chr1_f1.fq.gz CRR624279_Chr1_r2.fq.gz
-    25.per_1.fa     25.per_1.gff    0       SRR748686_Chr1.fq.gz    SRR748686_Chr1.copy.fq.gz
+    25.per_1.fa     25.per_1.gff    0       SRR748686_Chr1.fq.gz
     ```
     
     2.2 Example Without Gene Expression Analysis (_genome_list_no_RNA_):
@@ -151,10 +175,12 @@ A complete genome assembly, annotation, and RNA-seq reads data were downloaded f
 5. `RNA_dir` (Optional, required for analysis in example 2.1): Set this as the parent directory for RNA-seq reads. The paths listed in columns 3 & 4 of the `genome_list` should be accessible via this directory.
 
 
-### <a name="run"></a>4. Running panHiTE through Nextflow
+### <a name="run"></a>3. Run pipeline
+We provide the running scripts for panHiTE which is installed via Conda, Singularity, and Docker.
 
-#### <a name="full_workflow"></a>4.1 Full Workflow
-To run panHiTE from start to end, use the following command:  
+#### <a name="full_workflow"></a>3.1 Full Workflow
+To run panHiTE from start to end, use the following command:
+###### Installation via Conda
 ```bash
 # 1. activate nextflow
 conda activate nextflow
@@ -180,11 +206,11 @@ cd $source_dir && /usr/bin/time -v nextflow run panHiTE.nf \
 
 # Example script:
 #source_dir=/home/xxx/HiTE
-#pan_genomes_dir=/home/xxx/ath_pan_genome/pan_genome/ath/ath_genome_and_annotation/genomes
-#gene_dir=/home/xxx/ath_pan_genome/pan_genome/ath/ath_genome_and_annotation/gff_files
-#RNA_dir=/home/xxx/ath_pan_genome/pan_genome/ath/ath_genome_and_annotation/RNA_seq_files
-#genome_list=/home/xxx/ath_pan_genome/pan_genome/ath/ath_genome_and_annotation/genome_list
-#out_dir=/home/xxx/ath_pan_genome/pan_genome/ath/panHiTE_output
+#pan_genomes_dir=/home/xxx/demo/genomes
+#gene_dir=/home/xxx/demo/gff_files
+#RNA_dir=/home/xxx/demo/RNA_seq_files
+#genome_list=/home/xxx/demo/genome_list
+#out_dir=/home/xxx/demo/panHiTE_output
 #cd $source_dir && /usr/bin/time -v nextflow run panHiTE.nf \
 # -profile conda --conda_name /home/xxx/miniconda3/envs/HiTE \
 # --pan_genomes_dir ${pan_genomes_dir} \
@@ -196,10 +222,97 @@ cd $source_dir && /usr/bin/time -v nextflow run panHiTE.nf \
 # --miu 7e-9 
 ```
 
-#### <a name="skip_de"></a>4.2 Skipping TIDELs Detection Workflow
+###### Installation via Singularity
+```bash
+# 1. activate nextflow
+conda activate nextflow
+
+# 2. Write the execution script
+# Make sure to replace the `xxx` placeholders with your actual absolute paths.
+source_dir=xxx
+HiTE_sif_path=xxx
+pan_genomes_dir=xxx
+gene_dir=xxx
+RNA_dir=xxx
+genome_list=xxx
+out_dir=xxx
+/usr/bin/time -v nextflow run ${source_dir}/panHiTE.nf \
+ -profile singularity --singularity_name ${HiTE_sif_path} \
+ --pan_genomes_dir ${pan_genomes_dir} \
+ --genome_list ${genome_list} \
+ --genes_dir ${gene_dir} \
+ --RNA_dir ${RNA_dir} \
+ --out_dir ${out_dir} \
+ --threads ${threads}
+
+
+# Example script:
+#source_dir=/home/xxx/HiTE
+#HiTE_sif_path=/home/xxx/hite_3.3.2.sif
+#pan_genomes_dir=/home/xxx/demo/genomes
+#gene_dir=/home/xxx/demo/gff_files
+#RNA_dir=/home/xxx/demo/RNA_seq_files
+#genome_list=/home/xxx/demo/genome_list
+#out_dir=/home/xxx/demo/panHiTE_output
+#threads=40
+#/usr/bin/time -v nextflow run ${source_dir}/panHiTE.nf \
+# -profile singularity --singularity_name ${HiTE_sif_path} \
+# --pan_genomes_dir ${pan_genomes_dir} \
+# --genome_list ${genome_list} \
+# --genes_dir ${gene_dir} \
+# --RNA_dir ${RNA_dir} \
+# --out_dir ${out_dir} \
+# --threads ${threads} \
+# --miu 7e-9 
+```
+
+###### Installation via Docker
+```bash
+# 1. activate nextflow
+conda activate nextflow
+
+# 2. Write the execution script
+# Make sure to replace the `xxx` placeholders with your actual absolute paths.
+source_dir=xxx
+pan_genomes_dir=xxx
+gene_dir=xxx
+RNA_dir=xxx
+genome_list=xxx
+out_dir=xxx
+/usr/bin/time -v nextflow run ${source_dir}/panHiTE.nf \
+ -profile docker --docker_name kanghu/hite:3.3.2 \
+ --pan_genomes_dir ${pan_genomes_dir} \
+ --genome_list ${genome_list} \
+ --genes_dir ${gene_dir} \
+ --RNA_dir ${RNA_dir} \
+ --out_dir ${out_dir} \
+ --threads ${threads}
+
+
+# Example script:
+#source_dir=/home/xxx/HiTE
+#pan_genomes_dir=/home/xxx/demo/genomes
+#gene_dir=/home/xxx/demo/gff_files
+#RNA_dir=/home/xxx/demo/RNA_seq_files
+#genome_list=/home/xxx/demo/genome_list
+#out_dir=/home/xxx/demo/panHiTE_output
+#threads=40
+#/usr/bin/time -v nextflow run ${source_dir}/panHiTE.nf \
+# -profile docker --docker_name kanghu/hite:3.3.2 \
+# --pan_genomes_dir ${pan_genomes_dir} \
+# --genome_list ${genome_list} \
+# --genes_dir ${gene_dir} \
+# --RNA_dir ${RNA_dir} \
+# --out_dir ${out_dir} \
+# --threads ${threads} \
+# --miu 7e-9 
+```
+
+#### <a name="skip_de"></a>3.2 Skipping TIDELs Detection Workflow
 
 If you do not need to perform TE-induced differential expression loci (TIDELs) detection, you do not need to specify the `--RNA_dir` parameter. Additionally, the `--genome_list` input file only needs to include two columns: `genome_name` and `gene_annotation_name`. Refer to the example file `demo/genome_list_no_RNA`.  
 
+###### Installation via Conda
 ```bash
 source_dir=xxx
 pan_genomes_dir=xxx
@@ -216,11 +329,45 @@ cd $source_dir && /usr/bin/time -v nextflow run panHiTE.nf \
  --out_dir ${out_dir} \
  --threads ${threads}
 ```
+###### Installation via Singularity
+```bash
+source_dir=xxx
+HiTE_sif_path=xxx
+pan_genomes_dir=xxx
+gene_dir=xxx
+genome_list=xxx
+out_dir=xxx
+/usr/bin/time -v nextflow run ${source_dir}/panHiTE.nf \
+ -profile singularity --singularity_name ${HiTE_sif_path} \
+ --pan_genomes_dir ${pan_genomes_dir} \
+ --genome_list ${genome_list} \
+ --genes_dir ${gene_dir} \
+ --out_dir ${out_dir} \
+ --threads ${threads}
+```
 
-#### <a name="only_panTE"></a>4.3 panTE detection and annotation Workflow
+###### Installation via Docker
+```bash
+source_dir=xxx
+pan_genomes_dir=xxx
+gene_dir=xxx
+genome_list=xxx
+out_dir=xxx
+/usr/bin/time -v nextflow run ${source_dir}/panHiTE.nf \
+ -profile docker --docker_name kanghu/hite:3.3.2 \
+ --pan_genomes_dir ${pan_genomes_dir} \
+ --genome_list ${genome_list} \
+ --genes_dir ${gene_dir} \
+ --out_dir ${out_dir} \
+ --threads ${threads}
+```
+
+
+#### <a name="only_panTE"></a>3.3 Only panTE detection Workflow
 
 If you only require the panTE library and TE annotation for each genome, you do not need to specify the `--RNA_dir` and `--genes_dir` parameters. Additionally, the `--genome_list` input file only needs to include one column: `genome_name`. Refer to the example file `demo/genome_list_no_RNA_no_gene`.  
 
+###### Installation via Conda
 ```bash
 source_dir=xxx
 pan_genomes_dir=xxx
@@ -236,10 +383,40 @@ cd $source_dir && /usr/bin/time -v nextflow run panHiTE.nf \
  --threads ${threads}
 ```
 
-#### <a name="run_hpc"></a>4.4 Running on HPC Platform
+###### Installation via Singularity
+```bash
+source_dir=xxx
+HiTE_sif_path=xxx
+pan_genomes_dir=xxx
+genome_list=xxx
+out_dir=xxx
+/usr/bin/time -v nextflow run ${source_dir}/panHiTE.nf \
+ -profile singularity --singularity_name ${HiTE_sif_path} \
+ --pan_genomes_dir ${pan_genomes_dir} \
+ --genome_list ${genome_list} \
+ --out_dir ${out_dir} \
+ --threads ${threads}
+```
+
+###### Installation via Docker
+```bash
+source_dir=xxx
+pan_genomes_dir=xxx
+genome_list=xxx
+out_dir=xxx
+/usr/bin/time -v nextflow run ${source_dir}/panHiTE.nf \
+ -profile docker --docker_name kanghu/hite:3.3.2 \
+ --pan_genomes_dir ${pan_genomes_dir} \
+ --genome_list ${genome_list} \
+ --out_dir ${out_dir} \
+ --threads ${threads}
+```
+
+
+#### <a name="run_hpc"></a>3.4 Running on HPC Platform
 Run HiTE for each genome and annotate each genome using the panTE library. These two steps can be parallelized on the HPC platform to effectively reduce runtime. We tested this on an HPC platform managed by Slurm, and the key step is to provide the correct HPC configuration.
 
-1. Modify the `HiTE/nextflow.config` file
+###### Modify the `HiTE/nextflow.config` file
 ```markdown
 // HPC with singularity-loading, adapted from nanome
 hpc { // general HPC configuration
@@ -262,7 +439,7 @@ hpc { // general HPC configuration
 # If running a large and complex genome, you may want to set the `time` parameter a bit higher; otherwise, it may terminate unexpectedly due to exceeding the runtime limit.
 ```
 
-2. Run panHiTE using conda and HPC
+###### Option 1. Run panHiTE using Conda and HPC
 ```bash
 # Add the hpc option in the -profile section
 source_dir=xxx
@@ -279,11 +456,49 @@ cd $source_dir && /usr/bin/time -v nextflow run panHiTE.nf \
  --genes_dir ${gene_dir} \
  --RNA_dir ${RNA_dir} \
  --out_dir ${out_dir} \
- --threads ${threads} \
- --skip_analyze 0
+ --threads ${threads}
 ```
 
-#### <a name="check_output"></a>4.4 Checking the Output
+###### Option 2. Run panHiTE using Singularity and HPC
+```bash
+# Add the hpc option in the -profile section
+source_dir=xxx
+HiTE_sif_path=xxx
+pan_genomes_dir=xxx
+gene_dir=xxx
+RNA_dir=xxx
+genome_list=xxx
+out_dir=xxx
+cd $source_dir && /usr/bin/time -v nextflow run panHiTE.nf \
+ -profile singularity,hpc --singularity_name ${HiTE_sif_path} \
+ --pan_genomes_dir ${pan_genomes_dir} \
+ --genome_list ${genome_list} \
+ --genes_dir ${gene_dir} \
+ --RNA_dir ${RNA_dir} \
+ --out_dir ${out_dir} \
+ --threads ${threads}
+```
+
+###### Option 3. Run panHiTE using Docker and HPC
+```bash
+# Add the hpc option in the -profile section
+source_dir=xxx
+pan_genomes_dir=xxx
+gene_dir=xxx
+RNA_dir=xxx
+genome_list=xxx
+out_dir=xxx
+cd $source_dir && /usr/bin/time -v nextflow run panHiTE.nf \
+ -profile docker,hpc --docker_name kanghu/hite:3.3.2 \
+ --pan_genomes_dir ${pan_genomes_dir} \
+ --genome_list ${genome_list} \
+ --genes_dir ${gene_dir} \
+ --RNA_dir ${RNA_dir} \
+ --out_dir ${out_dir} \
+ --threads ${threads}
+```
+
+#### <a name="check_output"></a>3.5 Checking the Output
 
 Please verify that the `${out_dir}/pan_run_hite_single/${genome}` directory contains all the necessary output files to ensure that HiTE has successfully run for each genome.
 
@@ -319,7 +534,7 @@ If any file has a size of 0, such as `confident_tir.fa`, it indicates that HiTE 
 
 To determine the cause, you can check if other similar genomes contain TIR elements. If you're unable to confirm, the safest approach is to delete the output directory for the affected genome and rerun the pipeline to ensure proper execution.
 
-#### <a name="nextflow_restore"></a>4.5 Checkpoint Recovery
+#### <a name="nextflow_restore"></a>3.6 Checkpoint Recovery
 
 The panHiTE pipeline consists of 10 processes: 
 * `pan_preprocess_genomes`
@@ -341,7 +556,7 @@ If you need to rerun a specific process and its downstream processes, you can de
     <img src="https://github.com/user-attachments/assets/5b1c55b0-e2fc-4abc-8683-e930ce6b5376" alt="recovery" width="1200"/> 
 </div>
 
-### <a name="cmd"></a>5. Usage
+### <a name="cmd"></a>4. Usage
 Type `nextflow run panHiTE.nf --help` for help.
 ```
 panHiTE - Nextflow PIPELINE (v1.0.0)
@@ -366,7 +581,7 @@ General options:
   --miu                  The neutral mutation rate (per bp per ya). default = [ 1.3e-8 ]
 ```
 
-### <a name="output_preview"></a>6. Output Preview
+### <a name="output_preview"></a>5. Output Preview
 - **panHiTE.CorePan_fitmodel.pdf** and **panHiTE.CorePan_fitsmooth.pdf**
     - Saturation curves of Pan and Core TE family counts based on a fitted model and LOESS smoothing.
     <div style="text-align: left;">
