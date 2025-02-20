@@ -19,6 +19,7 @@ Key features in this release include:
     - [Installation via Conda](#install_conda)
     - [Installation via Singularity](#install_singularity)
     - [Installation via Docker](#install_docker)
+    - [Alternative Mirror Download](#bakup_images)
   - [Data Preparation](#data)
   - [Run pipeline](#run)
     - [Full Workflow](#full_workflow)
@@ -118,6 +119,8 @@ singularity pull HiTE.sif docker://kanghu/hite:3.3.2
 # pull docker image (once for all).
 docker pull kanghu/hite:3.3.2
 ```
+
+#### <a name="bakup_images"></a>Alternative Mirror Download
 For those unable to download images from Docker Hub, we have uploaded the Docker and Singularity images to Zenodo: [https://zenodo.org/records/14881832](https://zenodo.org/records/14881832).
 ```sh
 # Load the Docker image
