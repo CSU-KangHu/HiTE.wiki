@@ -586,6 +586,7 @@ General options:
   --threads              Input thread num. default = [ 10 ]
   --skip_analyze         Whether to skip analyze, only generate panTE library. default = [ 0 ]
   --miu                  The neutral mutation rate (per bp per ya). default = [ 1.3e-8 ]
+  --work_dir             Temporary work dir. default = [ /tmp ]
 ```
 
 ### <a name="output_preview"></a>5. Output Preview
