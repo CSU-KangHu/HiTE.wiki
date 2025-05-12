@@ -46,19 +46,20 @@ conda create -n nextflow -c conda-forge -c bioconda nextflow==24.10.3
 git clone https://github.com/CSU-KangHu/HiTE.git
 ```
 
-#### <a name="install_conda"></a>Option 1. Installation via Conda
+#### <a name="install_conda"></a>Option 1. Installation via Conda (recommended)
 ###### 1. Install Conda environment
 ```bash
-# 1. Grant execution permissions for the required tools.
-cd HiTE && python configure.py
-
-# 2. Create the HiTE environment and record the environment path
+cd HiTE
+# 1. Create the HiTE environment and record the environment path
 source ~/.bashrc # or open a new terminal
 conda env create --name HiTE -f environment.yml
 conda activate HiTE
 which python 
 # For example, the output might be: /home/xxx/miniconda3/envs/HiTE/bin/python. 
 # Record this path as it will be used later: /home/xxx/miniconda3/envs/HiTE
+
+# 2. Grant execution permissions for the required tools.
+python configure.py
 ```
 
 ###### 2. Install Required R Packages
@@ -110,12 +111,14 @@ R
 
 #### <a name="install_singularity"></a>Option 2. Installation via Singularity
 ```sh
+# Note: Container images may lag behind Conda in version updates
 # pull singularity image (once for all). There will be a HiTE.sif file.
 singularity pull HiTE.sif docker://kanghu/hite:3.3.2
 ```
 
 #### <a name="install_docker"></a>Option 3. Installation via Docker
 ```sh
+# Note: Container images may lag behind Conda in version updates
 # pull docker image (once for all).
 docker pull kanghu/hite:3.3.2
 ```
