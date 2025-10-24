@@ -123,12 +123,14 @@ singularity pull HiTE.sif docker://kanghu/hite:3.3.3
 docker pull kanghu/hite:3.3.3
 ```
 
+<!--
 #### <a name="bakup_images"></a>Alternative Mirror Download
 For those unable to download images from Docker Hub, we have uploaded the Docker and Singularity images to Zenodo: [https://zenodo.org/records/15761664](https://zenodo.org/records/15761664).
 ```sh
 # Load the Docker image
 docker load -i hite_docker_3.3.3.tar
 ```
+-->
 
 ### <a name="data"></a>2. Data Preparation
 
@@ -437,7 +439,6 @@ hpc { // general HPC configuration
         qos = 'resq'
         partition = 'resQ'
         queue = partition
-        processors = 40
         memory = '100.GB'
         time = '50.h'
         ...
