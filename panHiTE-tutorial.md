@@ -188,7 +188,9 @@ A complete genome assembly, annotation, and RNA-seq reads data were downloaded f
 • Alternative Methods:  
   - Singularity  
   - Docker  
-  Note: Container images may lag behind Conda in version updates
+  Note: Container images may lag behind Conda in version updates.
+
+Note: If an error occurs during the run, please try rerunning the command several times. panHiTE will automatically resume from the point of failure. If the error persists, kindly provide the error message and log files, and open an issue for further assistance.
 
 #### <a name="full_workflow"></a>3.1 Full Workflow
 To run panHiTE from start to end, use the following command:
